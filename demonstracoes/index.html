@@ -1,0 +1,1777 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow, noarchive"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0B1E3C">
+<title>Demonstrações | FBSJ Tecnologia</title>
+<meta name="description" content="Conheça as demonstrações interativas de soluções digitais da FBSJ Tecnologia.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="FBSJ Tecnologia">
+<meta property="og:title" content="Demonstrações de soluções digitais | FBSJ Tecnologia">
+<meta property="og:description" content="Explore demonstrações interativas de soluções digitais, painéis e ferramentas que podem ser adaptadas à operação da sua empresa.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Demonstrações de soluções digitais | FBSJ Tecnologia">
+<meta name="twitter:description" content="Explore demonstrações interativas de soluções digitais da FBSJ Tecnologia.">
+<meta name="twitter:image" content="https://fbsj-tecnologia.com.br/assets/img/og-image.jpg">
+<meta property="og:image" content="https://fbsj-tecnologia.com.br/assets/img/og-image.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<style>
+:root{--navy:#0B1E3C;--navy900:#06122A;--navy800:#0A1A35;--blue:#007BFF;--cyan:#00D4FF;--grad:linear-gradient(120deg,var(--blue),var(--cyan));--white:#fff;--text:#0E1B33;--muted:#4A5A78;--line:#e4eaf3;--bg:#fff;--panel:#fff;--soft:#f5f8fc;--shadow:0 25px 65px -38px rgba(0,40,120,.35);--font:Inter,system-ui,sans-serif;--display:Sora,Inter,sans-serif;--mono:"JetBrains Mono",monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.6}button,a{font:inherit}button{cursor:pointer}.container{width:min(100% - 48px,1200px);margin:auto}
+.site-header{height:92px;position:sticky;top:0;z-index:30;background:linear-gradient(110deg,#0B1E3C,#12284D);box-shadow:0 8px 30px #06122a22;color:#fff}.header-inner{height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:14px;text-decoration:none;color:#fff}.brand-mark{width:58px;height:58px;flex:0 0 58px;border-radius:50%;border:1px solid #00d4ff88;background:#06122a;box-shadow:0 0 0 4px #00d4ff13,0 0 24px #00d4ff30;display:grid;place-items:center;overflow:hidden}.brand-mark img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}.brand-name{font:800 26px var(--display);letter-spacing:-.8px}.brand-name span{color:var(--cyan);font-weight:600}.header-right{display:flex;align-items:center;gap:12px}.back-to-site{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border:1px solid #00d4ff66;border-radius:999px;background:#ffffff0b;color:#fff;text-decoration:none;font-size:13px;font-weight:700;white-space:nowrap}.back-to-site:hover{background:#ffffff18;border-color:var(--cyan)}.theme-toggle,.menu-toggle{height:48px;border:1px solid #ffffff40;background:#ffffff0c;color:#fff;border-radius:15px;padding:0 16px;font-weight:700}.theme-toggle:hover,.menu-toggle:hover{border-color:var(--cyan)}.menu-toggle{display:none;font-size:23px;width:50px;padding:0}
+main{padding:62px 0 90px}.intro{max-width:850px;margin-bottom:40px}.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--blue);font:500 12px var(--mono);letter-spacing:1.4px;text-transform:uppercase;margin-bottom:13px}.eyebrow:before{content:"";width:25px;height:2px;background:var(--grad)}h1,h2,h3{font-family:var(--display);letter-spacing:-.7px}h1{font-size:clamp(32px,5vw,52px);line-height:1.1;margin:0 0 18px;color:var(--text)}.intro p{font-size:clamp(17px,2vw,21px);color:var(--muted);line-height:1.7;margin:0}.intro strong{color:var(--text)}
+.tabs-shell{margin:38px 0 26px;border-bottom:1px solid var(--line);overflow:auto;scrollbar-width:thin}.tabs{display:flex;gap:8px;min-width:max-content}.tab{position:relative;border:0;background:transparent;color:var(--muted);font-weight:700;padding:15px 18px 17px;border-radius:12px 12px 0 0;white-space:nowrap}.tab:hover{color:var(--blue);background:#007bff08}.tab[aria-selected=true]{color:var(--blue);background:#007bff0b}.tab[aria-selected=true]:after{content:"";position:absolute;bottom:-1px;left:15px;right:15px;height:3px;border-radius:4px;background:var(--grad)}
+.demo-panel{display:none;animation:fade .25s ease}.demo-panel.active{display:block}@keyframes fade{from{opacity:.3;transform:translateY(5px)}to{opacity:1;transform:none}}
+.demo-card{border:1px solid var(--line);border-radius:34px;overflow:hidden;background:var(--panel);box-shadow:var(--shadow)}.preview{background:radial-gradient(ellipse at 85% 0%,#12366b,#0B1E3C 58%,#06122A);padding:30px;min-height:445px;display:flex;align-items:center;justify-content:center}.app-window{width:100%;max-width:1050px;min-height:380px;background:#0b1e3c;border:1px solid #29446c;border-radius:17px;overflow:hidden;box-shadow:0 24px 60px #0005;color:#e9f3ff;display:grid;grid-template-columns:155px 1fr}.app-side{background:#081a35;border-right:1px solid #1d3558;padding:17px 12px}.app-logo{font:700 12px var(--display);margin-bottom:25px;color:#dcecff}.app-logo span{color:var(--cyan)}.app-nav{display:grid;gap:6px}.app-nav span{font-size:10px;color:#8ca5c8;padding:9px 10px;border-radius:7px}.app-nav span.active{background:#087bdf;color:#fff}.app-content{padding:22px;min-width:0}.app-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:18px}.app-title{font:700 16px var(--display)}.app-sub{font-size:10px;color:#91a8c9;margin-top:3px}.demo-tag{border:1px solid #00d4ff66;color:#57dfff;border-radius:30px;padding:4px 9px;font-size:9px;letter-spacing:1px}.app-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:13px}.app-kpi{background:#172c4d;border:1px solid #243d63;border-radius:10px;padding:12px}.app-kpi small{display:block;color:#a7bbd8;font-size:9px}.app-kpi b{font:700 17px var(--display);display:block;margin-top:5px}.app-kpi em{font-style:normal;color:#48d6b0;font-size:9px}.app-charts{display:grid;grid-template-columns:1.4fr .9fr;gap:10px}.app-chart{background:#142a4b;border:1px solid #223b61;border-radius:11px;padding:14px;min-height:190px}.chart-label{font-size:10px;font-weight:700;margin-bottom:13px}.bar-chart{height:135px;display:flex;align-items:flex-end;gap:8px;padding:5px 6px 0;border-bottom:1px solid #385071}.bar-chart i{flex:1;display:block;min-width:5px;border-radius:4px 4px 0 0;background:linear-gradient(180deg,#00d4ff,#007bff);box-shadow:0 0 13px #007bff44}.donut-demo{width:126px;height:126px;margin:4px auto;border-radius:50%;background:conic-gradient(#007bff 0 62%,#00d4ff 62% 80%,#273f63 80% 100%);display:grid;place-items:center}.donut-demo:after{content:"62%";width:78px;height:78px;border-radius:50%;background:#142a4b;display:grid;place-items:center;font:800 20px var(--display)}
+.app-table{margin-top:10px;background:#142a4b;border:1px solid #223b61;border-radius:10px;padding:11px}.app-table-head,.app-table-row{display:grid;grid-template-columns:1.3fr 1fr .8fr .7fr;gap:8px;padding:7px 4px;font-size:9px;color:#a8bddb;border-bottom:1px solid #294263}.app-table-head{color:#dcecff;font-weight:700}.app-table-row:last-child{border:0}.ok{color:#48d6b0!important}.wait{color:#ffd27b!important}.demo-info{padding:34px clamp(22px,5vw,58px) 40px}.demo-badge{display:inline-block;padding:8px 17px;border-radius:999px;background:#edf6ff;border:1px solid #b9ddf5;color:#2878d9;font-weight:800;letter-spacing:.7px;margin-bottom:20px}.demo-info h2{font-size:clamp(25px,3vw,36px);line-height:1.18;margin:0 0 18px;color:var(--text)}.demo-info p{font-size:clamp(16px,2vw,20px);line-height:1.7;color:var(--muted);margin:0 0 20px;max-width:850px}.tech{font:500 14px var(--mono);letter-spacing:.3px;color:#2878d9}.info-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}.btn{border:0;border-radius:999px;padding:12px 20px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}.btn-primary{background:var(--grad);color:#fff;box-shadow:0 10px 28px #007bff30}.btn-outline{background:transparent;border:1px solid var(--line);color:var(--muted)}
+.upload-area{margin-top:18px;border:1px dashed #6ba8dc;border-radius:12px;padding:15px;background:#102849;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.upload-area p{font-size:11px;color:#b5c8e1;margin:0}.upload-area button{border:1px solid #4d8bc9;background:#163b66;color:#fff;border-radius:9px;padding:9px 13px;font-size:11px;font-weight:700}.upload-area input{display:none}.upload-status{width:100%;font-size:10px;color:#7fe4c8}
+.float-whatsapp{position:fixed;right:25px;bottom:25px;z-index:25;width:68px;height:68px;border-radius:50%;display:grid;place-items:center;background:#16c766;color:white;text-decoration:none;font-size:28px;box-shadow:0 0 0 9px #16c76622,0 12px 30px #16c76655;border:3px solid #ffffffaa}.foot{text-align:center;color:#91a0b6;font-size:11px;margin-top:26px}
+html[data-theme=dark]{--bg:#07152d;--panel:#0d2142;--text:#f4f8ff;--muted:#b8c7dd;--line:#20385e;--soft:#0b1c36;--shadow:0 25px 65px -38px #000b}
+html[data-theme=dark] body{background:radial-gradient(1000px 600px at 80% 0%,#102b58 0%,transparent 60%),var(--bg)}
+html[data-theme=dark] .demo-card{background:#0d2142;border-color:#20385e}
+html[data-theme=dark] .demo-badge{background:#123967;border-color:#245b8a;color:#72dfff}
+html[data-theme=dark] .tab{color:#a6b7d2}html[data-theme=dark] .tab[aria-selected=true]{color:#66dfff;background:#007bff16}
+html[data-theme=dark] .tabs-shell{border-color:#20385e}
+html[data-theme=dark] .btn-outline{border-color:#365477;color:#d7e8ff}
+html[data-theme=dark] .intro strong{color:#fff}
+@media(max-width:760px){.container{width:min(100% - 30px,1200px)}.site-header{height:88px}.brand-mark{width:54px;height:54px;flex-basis:54px}.brand-name{font-size:21px}.theme-toggle{height:44px;padding:0 11px;font-size:11px}.menu-toggle{display:none}main{padding:44px 0 75px}.intro{margin-bottom:25px}.tabs-shell{margin:28px 0 18px}.tab{padding:13px 14px 15px;font-size:12px}.demo-card{border-radius:26px}.preview{padding:14px;min-height:340px}.app-window{grid-template-columns:92px 1fr;min-height:315px}.app-side{padding:12px 7px}.app-logo{font-size:10px;margin-bottom:17px}.app-nav span{font-size:8px;padding:7px 5px}.app-content{padding:92px 10px 13px}.app-title{font-size:12px}.app-sub{font-size:8px}.demo-tag{font-size:7px;padding:3px 6px}.app-kpis{grid-template-columns:repeat(2,1fr);gap:6px}.app-kpi{padding:8px}.app-kpi small{font-size:8px}.app-kpi b{font-size:13px}.app-charts{grid-template-columns:1.2fr .8fr;gap:6px}.app-chart{padding:8px;min-height:140px}.chart-label{font-size:8px}.bar-chart{height:95px;gap:4px}.donut-demo{width:86px;height:86px}.donut-demo:after{width:55px;height:55px;font-size:15px}.app-table{padding:7px}.app-table-head,.app-table-row{font-size:7px;gap:3px;padding:5px 2px}.demo-info{padding:26px 24px 30px}.demo-info h2{font-size:27px}.demo-info p{font-size:17px}.tech{font-size:12px}.float-whatsapp{width:58px;height:58px;right:17px;bottom:18px;font-size:23px}}
+@media(max-width:420px){.brand-name{font-size:18px}.brand{gap:10px}.theme-toggle{font-size:0;width:44px;justify-content:center}.theme-toggle span{font-size:17px}.preview{padding:9px}.app-window{grid-template-columns:75px 1fr}.app-content{padding:10px 7px}.app-kpi b{font-size:11px}.demo-info{padding:23px 19px 27px}.demo-info h2{font-size:24px}}
+
+/* Explicit light theme: never allow the browser/device dark palette to turn the page black */
+html:not([data-theme="dark"]), html[data-theme="light"]{
+ color-scheme:light;
+ --bg:#FFFFFF;--panel:#FFFFFF;--text:#0E1B33;--muted:#4A5A78;--line:#E4EAF3;--soft:#F5F8FC;
+}
+html:not([data-theme="dark"]) body,html[data-theme="light"] body{
+ background:#FFFFFF!important;color:#0E1B33!important;
+}
+html:not([data-theme="dark"]) main,html[data-theme="light"] main,
+html:not([data-theme="dark"]) .demo-panel,html[data-theme="light"] .demo-panel{
+ background:#FFFFFF!important;
+}
+html:not([data-theme="dark"]) .demo-card,html[data-theme="light"] .demo-card{
+ background:#FFFFFF!important;border-color:#E4EAF3!important;
+}
+html:not([data-theme="dark"]) .demo-info,html[data-theme="light"] .demo-info{
+ background:#FFFFFF!important;
+}
+html:not([data-theme="dark"]) .intro h1,html[data-theme="light"] .intro h1,
+html:not([data-theme="dark"]) .demo-info h2,html[data-theme="light"] .demo-info h2{color:#0E1B33!important}
+html:not([data-theme="dark"]) .intro p,html[data-theme="light"] .intro p,
+html:not([data-theme="dark"]) .demo-info p,html[data-theme="light"] .demo-info p{color:#4A5A78!important}
+html:not([data-theme="dark"]) .tabs-shell,html[data-theme="light"] .tabs-shell{border-color:#E4EAF3}
+html:not([data-theme="dark"]) .tab,html[data-theme="light"] .tab{color:#4A5A78}
+html:not([data-theme="dark"]) .tab[aria-selected=true],html[data-theme="light"] .tab[aria-selected=true]{color:#007BFF;background:#007BFF0B}
+html:not([data-theme="dark"]) .foot,html[data-theme="light"] .foot{color:#71809A}
+
+
+@media(max-width:760px){
+ .header-inner{gap:8px}
+ .header-right{flex:0 0 auto}
+ .back-to-site{min-height:42px;padding:0 13px;font-size:12px}
+ .theme-toggle{width:46px;min-width:46px;height:46px;padding:0;display:grid;place-items:center;font-size:0;white-space:nowrap}
+ .theme-toggle span{font-size:19px;line-height:1}
+ .brand-name{white-space:nowrap}
+}
+@media(max-width:420px){
+ .container{width:calc(100% - 28px)}
+ .site-header{height:78px}
+ .brand-mark{width:43px;height:43px;flex-basis:43px}
+ .brand-name{font-size:16px;letter-spacing:-.5px}
+ .brand{gap:8px}
+ .theme-toggle{width:42px;min-width:42px;height:42px}
+ main{padding-top:34px}
+ .intro h1{font-size:clamp(30px,9vw,39px)}
+ .intro p{font-size:16px;line-height:1.65}
+ .tabs{gap:2px}
+ .tab{padding:12px 11px 14px;font-size:11px}
+ .preview{min-height:290px}
+ .app-window{min-height:270px}
+ .demo-info h2{font-size:23px}
+ .demo-info p{font-size:16px}
+}
+@media(min-width:761px){
+ .theme-toggle{min-width:150px;justify-content:center}
+ main{padding-top:68px}
+ .intro{margin-bottom:48px}
+ .preview{padding:38px;min-height:470px}
+ .app-window{min-height:400px}
+}
+
+
+/* Theme switch: icon-only compact control on phones, full label on desktop */
+.theme-toggle{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  min-width:148px;height:46px;padding:0 16px;white-space:nowrap;
+  border:1px solid #00d4ff66;border-radius:999px;
+  background:#ffffff0b;color:#fff;font-size:12px;font-weight:700;
+  line-height:1;flex:0 0 auto;
+}
+.theme-toggle #themeIcon{
+  display:inline-grid;place-items:center;width:18px;height:18px;
+  font-size:18px;line-height:1;flex:0 0 18px;
+}
+@media(max-width:760px){
+  .header-inner{width:calc(100% - 28px);gap:10px;min-width:0}
+  .brand{min-width:0;flex:1 1 auto}
+  .brand-name{overflow:hidden;text-overflow:ellipsis}
+  .header-right{flex:0 0 auto;width:auto}
+  .back-to-site{min-height:42px;padding:0 11px;font-size:11px}
+  .theme-toggle{
+    width:44px;min-width:44px;height:44px;padding:0;
+    border-radius:14px;font-size:0;gap:0;
+  }
+  .theme-toggle #themeText{display:none!important}
+  .theme-toggle #themeIcon{font-size:19px;width:20px;height:20px;flex-basis:20px}
+}
+@media(max-width:420px){
+  .header-inner{width:calc(100% - 24px)}
+  .brand-name{font-size:15px}
+  .brand-mark{width:43px;height:43px}
+  .header-right{width:auto;flex-basis:auto}
+  .back-to-site{padding:0 9px;font-size:10px}
+  .theme-toggle{width:42px;min-width:42px;height:42px}
+}
+
+
+/* Interactive demo workspace screens */
+.app-nav span{cursor:pointer;user-select:none;transition:background .16s,color .16s}
+.app-nav span:focus-visible{outline:2px solid #00d4ff;outline-offset:2px}
+.app-nav span:hover{background:#173b66;color:#fff}
+.workspace-screen{min-height:260px}
+.workspace-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:12px 0}
+.workspace-search{flex:1;min-width:125px;border:1px solid #35547d;border-radius:8px;background:#0d2342;color:#eaf4ff;padding:9px 10px;font:11px var(--font)}
+.workspace-search::placeholder{color:#91a8c9}
+.workspace-action{border:1px solid #2878b9;border-radius:8px;background:#123967;color:#eaf7ff;padding:9px 11px;font-size:10px;font-weight:700}
+.workspace-action.primary{background:linear-gradient(120deg,#007bff,#00bfe8);border:0}
+.workspace-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.workspace-stat{border:1px solid #29476f;background:#172f52;border-radius:10px;padding:12px}
+.workspace-stat small{display:block;color:#a9bfdb;font-size:9px}
+.workspace-stat b{display:block;color:#f1f7ff;font:700 16px var(--display);margin-top:5px}
+.workspace-grid-container{width:100%;min-width:0}
+.workspace-pagination{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 2px 2px;font-size:10px;color:#a9bfdb}
+.workspace-pagination label{display:flex;align-items:center;gap:6px}
+.workspace-page-size{border:1px solid #35547d;border-radius:6px;background:#0b1e3c;color:#eaf4ff;padding:5px 8px;font:inherit}
+.workspace-page-info{margin-left:auto}
+.workspace-page-actions{display:flex;gap:6px}
+.workspace-page-actions button{border:1px solid #355a82;border-radius:6px;background:#18385f;color:#eaf4ff;padding:6px 9px;font:inherit;cursor:pointer}
+.workspace-page-actions button:disabled{opacity:.4;cursor:not-allowed}
+.app-window.prototype-theme-light .workspace-pagination{color:#536781}
+.app-window.prototype-theme-light .workspace-page-size{background:#fff;color:#17395f;border-color:#b9c9dd}
+.app-window.prototype-theme-light .workspace-page-actions button{background:#e8f0fa;color:#17395f;border-color:#b8c9de}
+.app-window.prototype-theme-light .workspace-page-actions button:disabled{opacity:.4}
+@media(max-width:520px){.workspace-pagination{align-items:flex-start}.workspace-page-info{order:3;width:100%;margin:0}.workspace-page-actions{margin-left:auto}}
+.workspace-table-wrap{overflow:auto;border:1px solid #29476f;border-radius:10px;margin-top:10px}
+.workspace-table{width:100%;border-collapse:collapse;min-width:390px;color:#dbeaff;font-size:10px}
+.workspace-table th{text-align:left;color:#9db5d5;font-size:9px;padding:10px;background:#102747}
+.workspace-table td{padding:10px;border-top:1px solid #29476f}
+.workspace-table button{border:1px solid #355a82;border-radius:6px;background:#18385f;color:#bdeeff;padding:5px 7px;font-size:9px}
+.workspace-empty{color:#a8bddb;text-align:center;padding:22px;font-size:11px}
+.workspace-form{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0;padding:12px;border:1px solid #29476f;background:#102747;border-radius:10px}
+.workspace-form input,.workspace-form select{min-width:100px;flex:1;border:1px solid #35547d;border-radius:7px;background:#0b1e3c;color:#eaf4ff;padding:8px;font-size:10px}
+.workspace-feedback{font-size:10px;color:#66e2c1;margin:8px 0;min-height:15px}
+@media(max-width:760px){.workspace-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.workspace-table{min-width:350px}}
+
+
+/* Menu de navegação compartilhado com o site institucional */
+.site-nav{display:flex;align-items:center;gap:2px}
+.site-nav a{color:rgba(255,255,255,.82);text-decoration:none;font-size:13px;font-weight:600;padding:9px 10px;border-radius:999px;white-space:nowrap;transition:background .2s,color .2s}
+.site-nav a:hover,.site-nav a[aria-current=page]{color:#fff;background:#ffffff12}
+.site-nav a[aria-current=page]:after{content:"";display:block;height:2px;width:16px;margin:3px auto -5px;background:var(--grad);border-radius:2px}
+.site-nav .nav-quote{background:var(--grad);color:#fff;padding:10px 15px;margin-left:5px}
+.menu-toggle{display:none}
+@media(max-width:1050px){
+ .site-nav{position:fixed;inset:0 0 0 auto;width:min(86vw,390px);height:100dvh;z-index:60;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:8px;padding:105px 25px 30px;background:rgba(6,18,42,.98);border-left:1px solid #00d4ff30;box-shadow:-25px 0 60px #0007;transform:translateX(105%);transition:transform .35s ease;overflow-y:auto}
+ .site-nav.is-open{transform:translateX(0)}
+ .site-nav a{font-size:18px;padding:13px 16px;border-radius:14px}
+ .site-nav a[aria-current=page]:after{margin:3px 0 -5px}
+ .site-nav .nav-quote{margin:14px 0 0;text-align:center;border-radius:999px}
+ .menu-toggle{display:inline-grid;place-items:center;width:48px;height:48px;padding:0;font-size:23px;border:1px solid #ffffff40;background:#ffffff0c;color:#fff;border-radius:15px;z-index:70}
+ .header-right{gap:8px}
+}
+@media(max-width:420px){.site-nav{width:min(88vw,360px);padding-left:22px;padding-right:22px}.menu-toggle{width:44px;height:44px}}
+body.menu-open:after{content:"";position:fixed;inset:0;background:#02091688;z-index:55}
+
+
+
+/* Tela cheia individual para cada modelo de demonstração */
+.app-window{position:relative}
+.fullscreen-toggle{
+ position:absolute;z-index:8;top:10px;right:10px;
+ display:inline-flex;align-items:center;justify-content:center;gap:6px;
+ min-height:34px;padding:0 11px;border:1px solid #4b8bc5;border-radius:9px;
+ background:#123967;color:#fff;font:700 11px var(--font);
+ box-shadow:0 4px 14px #0003;white-space:nowrap
+}
+.fullscreen-toggle:hover{background:#087bdf;border-color:#00d4ff}
+.app-window:fullscreen{
+ width:100vw!important;max-width:none!important;height:100vh!important;height:100dvh!important;
+ min-height:100vh!important;min-height:100dvh!important;border:0;border-radius:0;
+ overflow:auto;grid-template-columns:minmax(155px,18vw) minmax(0,1fr)
+}
+.app-window:fullscreen .app-content{min-width:0;min-height:0;overflow:auto;padding:clamp(54px,5vw,72px) clamp(18px,3vw,42px) 32px}
+.app-window:fullscreen .workspace-screen{min-height:calc(100vh - 130px)}
+.app-window:fullscreen .fullscreen-toggle{position:absolute;float:none;top:12px;right:12px;margin:0}
+.app-window.demo-fullscreen-fallback{
+ position:fixed!important;inset:0!important;z-index:99999!important;
+ width:100vw!important;max-width:none!important;height:100vh!important;height:100dvh!important;
+ min-height:100vh!important;min-height:100dvh!important;border:0!important;border-radius:0!important;
+ overflow:auto!important;grid-template-columns:minmax(155px,18vw) minmax(0,1fr)!important
+}
+.app-window.demo-fullscreen-fallback .app-content{min-width:0;min-height:0;overflow:auto;padding:clamp(54px,5vw,72px) clamp(18px,3vw,42px) 32px}
+.app-window.demo-fullscreen-fallback .fullscreen-toggle{position:absolute;float:none;top:12px;right:12px;margin:0}
+@media(max-width:760px){
+ .fullscreen-toggle{top:7px;right:7px;min-height:29px;padding:0 8px;font-size:9px}
+ .app-window:fullscreen,.app-window.demo-fullscreen-fallback{grid-template-columns:92px minmax(0,1fr)!important;align-items:stretch}
+ .app-window:fullscreen .app-content,.app-window.demo-fullscreen-fallback .app-content{padding:52px 10px 18px}
+}
+@media(max-width:420px){
+ .app-window:fullscreen,.app-window.demo-fullscreen-fallback{grid-template-columns:75px minmax(0,1fr)!important;align-items:stretch}
+ .fullscreen-toggle span{display:none}
+}
+
+
+/* Refinos visuais: controle de tela cheia mais compacto e selo ligeiramente mais baixo */
+.fullscreen-toggle{min-height:31px;padding:0 9px;gap:5px}
+.fullscreen-toggle svg{width:18px;height:18px}
+.demo-tag{transform:translateY(7px)}
+@media(max-width:760px){
+ .fullscreen-toggle{min-height:27px;padding:0 7px}
+ .fullscreen-toggle svg{width:16px;height:16px}
+}
+@media(max-width:420px){
+ .fullscreen-toggle{min-height:26px;padding:0 6px}
+ .fullscreen-toggle svg{width:15px;height:15px}
+ .demo-tag{transform:translateY(8px)}
+}
+
+
+/* Evita que o selo DEMONSTRAÇÃO fique atrás do controle de tela cheia em celulares */
+@media(max-width:760px){
+ .app-top{margin-bottom:28px}
+ .app-top .demo-tag{transform:translateY(22px)}
+}
+@media(max-width:420px){
+ .app-top{margin-bottom:30px}
+ .app-top .demo-tag{transform:translateY(25px)}
+}
+
+
+/* Reserva uma faixa própria para o controle de tela cheia.
+   Evita que o botão cubra campos, ações ou tabelas quando a demonstração
+   entra em tela cheia mantendo a posição de rolagem anterior. */
+.app-window:fullscreen,
+.app-window.demo-fullscreen-fallback{
+ box-sizing:border-box!important;
+ padding-top:62px!important;
+}
+.app-window:fullscreen .fullscreen-toggle,
+.app-window.demo-fullscreen-fallback .fullscreen-toggle{
+ top:12px!important;
+ right:12px!important;
+}
+@media(max-width:760px){
+ .app-window:fullscreen,
+ .app-window.demo-fullscreen-fallback{padding-top:56px!important}
+ .app-window:fullscreen .fullscreen-toggle,
+ .app-window.demo-fullscreen-fallback .fullscreen-toggle{top:10px!important;right:10px!important}
+}
+
+
+/* Menu de ações por cadastro: detalhar, editar e excluir */
+.workspace-table td.row-actions{position:relative;width:48px;min-width:48px;text-align:center;overflow:visible}
+.row-menu-toggle{width:34px;height:34px;border:1px solid #35577f;border-radius:9px;background:#17385f;color:#eaf4ff;font-size:23px;line-height:1;cursor:pointer}
+.row-menu-toggle:hover,.row-menu-toggle[aria-expanded="true"]{background:#087bdf;border-color:#00d4ff}
+.row-action-menu{position:absolute;right:8px;top:calc(100% - 3px);z-index:30;min-width:142px;padding:5px;background:#102849;border:1px solid #426b99;border-radius:10px;box-shadow:0 12px 28px #0008;text-align:left}
+.row-action-menu[hidden]{display:none}
+.row-action-menu button{display:block;width:100%;padding:9px 10px;border:0;border-radius:7px;background:transparent;color:#eaf4ff;text-align:left;font:600 12px var(--font);cursor:pointer}
+.row-action-menu button:hover{background:#1b4775}
+.row-action-menu button.danger{color:#ff9292}
+.workspace-table tr[data-editing="true"]{outline:1px solid #00d4ff;background:#14365b}
+@media(max-width:760px){.row-action-menu{right:4px;min-width:128px}.row-menu-toggle{width:30px;height:30px}}
+
+
+/* Integração: reorganiza o mapa para telas estreitas em orientação retrato */
+@media(max-width:760px){
+ #panel-integracao .app-content{padding:12px 9px}
+ #panel-integracao .app-top{gap:6px;margin-bottom:14px}
+ #panel-integracao .app-title{font-size:12px;line-height:1.25}
+ #panel-integracao .app-sub{font-size:8px;line-height:1.4}
+ #panel-integracao .demo-tag{font-size:6px;letter-spacing:.6px;padding:3px 5px}
+ #panel-integracao .app-chart{min-height:0!important;padding:9px!important}
+ #panel-integracao .integration-flow{
+  display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+  grid-template-areas:"sources targets" "api api";
+  height:auto!important;gap:7px!important;align-items:stretch!important
+ }
+ #panel-integracao .integration-flow>div:first-child{grid-area:sources;gap:6px!important}
+ #panel-integracao .integration-flow>div:nth-child(2){grid-area:api;padding:9px 8px!important;min-height:46px}
+ #panel-integracao .integration-flow>div:last-child{grid-area:targets;gap:6px!important}
+ #panel-integracao .integration-flow .app-kpi{min-width:0;padding:8px 4px;font-size:clamp(10px,2.8vw,13px);overflow-wrap:anywhere}
+ #panel-integracao .app-table{padding:7px;margin-top:8px}
+ #panel-integracao .app-table-head,#panel-integracao .app-table-row{
+  grid-template-columns:.8fr 1.2fr .65fr!important;gap:4px;padding:6px 2px;font-size:7px
+ }
+ #panel-integracao .app-table-head span:nth-child(3),
+ #panel-integracao .app-table-row span:nth-child(3){display:none}
+}
+@media(max-width:380px){
+ #panel-integracao .app-side{padding-left:5px;padding-right:5px}
+ #panel-integracao .app-nav span{padding:7px 4px;font-size:7px}
+ #panel-integracao .app-content{padding:10px 7px}
+ #panel-integracao .integration-flow .app-kpi{font-size:10px}
+ #panel-integracao .app-table-head,#panel-integracao .app-table-row{font-size:6px}
+}
+
+
+/* Confirmação visual após uma importação bem-sucedida */
+.workspace-import-success{text-align:center;padding:4px 2px 2px}
+.workspace-import-success-icon{width:58px;height:58px;margin:0 auto 14px;display:grid;place-items:center;border-radius:50%;background:#0c9b70;color:#fff;font-size:32px;font-weight:800;box-shadow:0 0 0 7px rgba(12,155,112,.13)}
+.workspace-import-success h4{margin:0 0 9px;font-size:18px;color:inherit}
+.workspace-import-success p{margin:7px 0;color:inherit;line-height:1.55;font-size:13px}
+.workspace-import-success-file{opacity:.72;font-size:12px!important;overflow-wrap:anywhere}
+.app-window.prototype-theme-light .workspace-import-success-icon{background:#07875f}
+.app-window.prototype-theme-dark .workspace-import-success-icon{background:#0caa7b}
+/* Modais reutilizáveis para todas as telas de cadastro */
+.workspace-modal[hidden]{display:none!important}
+.workspace-modal{position:fixed;inset:0;z-index:10050;display:grid;place-items:center;padding:18px;box-sizing:border-box}
+.workspace-modal-backdrop{position:absolute;inset:0;background:rgba(2,9,22,.78);backdrop-filter:blur(5px)}
+.workspace-modal-dialog{position:relative;z-index:1;width:min(100%,460px);max-height:min(82vh,720px);overflow:auto;background:#102747;border:1px solid #3b6797;border-radius:18px;box-shadow:0 24px 70px #0009;color:#eaf4ff}
+.workspace-modal-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 18px;border-bottom:1px solid #29476f}
+.workspace-modal-header h3{margin:0;font-size:16px;line-height:1.3}
+.workspace-modal-close{width:34px;height:34px;flex:none;border:1px solid #426b99;border-radius:10px;background:#17385f;color:#fff;font-size:24px;line-height:1;cursor:pointer}
+.workspace-modal-content{padding:18px}
+.workspace-modal-form{display:grid;gap:13px}
+.workspace-modal-form label{display:grid;gap:6px;color:#a9bfdc;font-size:12px;font-weight:600}
+.workspace-modal-form input,.workspace-modal-form select{width:100%;min-width:0;box-sizing:border-box;padding:12px;border:1px solid #35547d;border-radius:9px;background:#0b1e3c;color:#eaf4ff;font:inherit;font-size:14px}
+.workspace-modal-actions{display:flex;justify-content:flex-end;gap:9px;flex-wrap:wrap;margin-top:16px}
+.workspace-detail-list{display:grid;gap:0}
+.workspace-detail-item{display:grid;grid-template-columns:minmax(100px,.8fr) minmax(0,1.2fr);gap:12px;padding:12px 0;border-bottom:1px solid #29476f;font-size:13px}
+.workspace-detail-item span{color:#9eb4d1}
+.workspace-detail-item strong{color:#f1f7ff;font-weight:600;overflow-wrap:anywhere}
+@media(max-width:480px){.workspace-modal{padding:12px}.workspace-modal-dialog{max-height:86vh;border-radius:15px}.workspace-modal-content{padding:14px}.workspace-detail-item{grid-template-columns:1fr;gap:4px}}
+
+
+/* Modais com a mesma identidade visual dos painéis de demonstração */
+.workspace-modal-backdrop{background:rgba(3,12,29,.76);backdrop-filter:blur(3px)}
+.workspace-modal-dialog{
+ width:min(100%,520px);max-height:min(84vh,720px);
+ background:linear-gradient(145deg,#102747 0%,#0b1e3c 100%);
+ border:1px solid #29476f;border-radius:14px;
+ box-shadow:0 22px 58px #020a19aa;color:#eaf4ff;
+}
+.workspace-modal-header{padding:15px 17px;background:#142d50;border-bottom:1px solid #29476f}
+.workspace-modal-header h3{font:700 15px var(--display);color:#f1f7ff}
+.workspace-modal-close{width:32px;height:32px;border:1px solid #2878b9;border-radius:8px;background:#123967;color:#eaf7ff;font-size:22px}
+.workspace-modal-close:hover{background:#087bdf}
+.workspace-modal-content{padding:16px}
+.workspace-modal-form{gap:11px}
+.workspace-modal-form label{gap:5px;color:#a9bfdb;font:600 10px var(--font)}
+.workspace-modal-form input,.workspace-modal-form select{
+ padding:10px 11px;border:1px solid #35547d;border-radius:8px;
+ background:#0d2342;color:#eaf4ff;font:11px var(--font);outline:none;
+}
+.workspace-modal-form input:focus,.workspace-modal-form select:focus{border-color:#00bfe8;box-shadow:0 0 0 2px #00bfe822}
+.workspace-modal-actions{gap:8px;margin-top:13px}
+.workspace-modal-actions .workspace-action{padding:9px 13px;font:700 10px var(--font)}
+.workspace-detail-item{border-bottom:1px solid #29476f;padding:10px 0;font-size:11px}
+.workspace-detail-item span{color:#91a8c9;font-size:10px}
+.workspace-detail-item strong{color:#eaf4ff;font-size:11px;font-weight:600}
+@media(max-width:480px){
+ .workspace-modal{padding:14px}
+ .workspace-modal-dialog{max-height:84vh;border-radius:12px}
+ .workspace-modal-header{padding:13px 14px}
+ .workspace-modal-content{padding:13px}
+ .workspace-modal-form{gap:10px}
+ .workspace-modal-form input,.workspace-modal-form select{padding:10px;font-size:12px}
+}
+
+
+/* Situação como seleção por rádio: Ativo é o padrão de novos cadastros */
+.workspace-status-field{margin:0;padding:0;border:0;min-width:0}
+.workspace-status-field legend{margin-bottom:7px;color:#a9bfdb;font:600 10px var(--font)}
+.workspace-status-options{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.workspace-status-options label{display:inline-flex;align-items:center;gap:7px;padding:9px 13px;border:1px solid #35547d;border-radius:8px;background:#0d2342;color:#eaf4ff;font:600 11px var(--font);cursor:pointer}
+.workspace-status-options input{width:16px;height:16px;margin:0;accent-color:#00bfe8}
+.workspace-status-options label:has(input:checked){border-color:#00bfe8;background:#123967;box-shadow:0 0 0 1px #00bfe833}
+
+
+/* Opções de exportação */
+.workspace-export{position:relative}
+.workspace-export-menu{position:absolute;right:0;top:calc(100% + 6px);z-index:60;min-width:142px;padding:5px;background:#102747;border:1px solid #35547d;border-radius:9px;box-shadow:0 12px 28px #0008}
+.workspace-export-menu[hidden]{display:none}
+.workspace-export-menu button{display:block;width:100%;padding:9px 10px;border:0;border-radius:6px;background:transparent;color:#eaf4ff;text-align:left;font:600 10px var(--font);cursor:pointer}
+.workspace-export-menu button:hover{background:#1b4775}
+
+
+.workspace-import-button{display:inline-flex;align-items:center;cursor:pointer}
+.workspace-import-input{display:none}
+
+
+.workspace-import-card{max-width:680px;margin:18px auto;padding:22px;border:1px solid var(--line,#315078);border-radius:22px;background:var(--panel,#102846);box-shadow:0 16px 40px rgba(0,0,0,.18)}
+.workspace-import-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px;font-size:16px}
+.workspace-import-heading span,.workspace-import-note{color:var(--muted,#9fb3cf);font-size:13px}
+.workspace-import-label{display:block;margin:0 0 8px;font-size:13px;font-weight:700;color:var(--muted,#b1c3da)}
+.workspace-import-select{width:100%;min-height:48px;padding:10px 14px;border:1px solid var(--line,#315078);border-radius:12px;background:var(--surface,#0b1f39);color:inherit;font:inherit}
+.workspace-import-drop{margin-top:18px;padding:26px 16px;border:1px dashed var(--line,#4382b5);border-radius:16px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.workspace-import-drop span{font-size:12px;color:var(--muted,#9fb3cf)}
+.workspace-import-symbol{font-size:32px;color:#24b9e8}
+.workspace-import-note{line-height:1.55;margin-top:18px}
+
+/* Prévia: expansão no fluxo da página, mantendo o navegador e o site visíveis. */
+.preview.preview-expanded{
+ width:100%;min-height:0;padding:24px;display:block;box-sizing:border-box;
+}
+.preview.preview-expanded .app-window{
+ width:100%;max-width:none;min-height:min(70vh,760px);
+ grid-template-columns:minmax(155px,18%) minmax(0,1fr);
+ align-items:stretch;border-radius:16px;overflow:hidden;
+}
+.preview.preview-expanded .app-content{
+ min-width:0;padding:clamp(18px,2.2vw,36px);
+}
+.preview.preview-expanded .app-top{padding-right:48px}
+.preview.preview-expanded .workspace-screen{min-height:460px}
+.preview.preview-expanded .fullscreen-toggle{top:12px;right:12px}
+@media(max-width:760px){
+ .preview.preview-expanded{padding:12px;min-height:0}
+ .preview.preview-expanded .app-window{
+  min-height:65vh;grid-template-columns:92px minmax(0,1fr);
+ }
+ .preview.preview-expanded .app-content{padding:52px 10px 18px}
+ .preview.preview-expanded .app-top{padding-right:0}
+ .preview.preview-expanded .workspace-screen{min-height:300px}
+}
+@media(max-width:420px){
+ .preview.preview-expanded .app-window{grid-template-columns:75px minmax(0,1fr)}
+ .preview.preview-expanded .fullscreen-toggle span{display:inline}
+}
+
+
+/* Maximização dentro da janela do navegador, mantendo o cabeçalho do site e o contexto da seção. */
+.preview.preview-expanded{
+ position:fixed!important;top:92px!important;right:0!important;bottom:0!important;left:0!important;
+ z-index:25!important;width:100vw!important;height:auto!important;min-height:0!important;
+ margin:0!important;padding:clamp(14px,1.6vw,26px)!important;
+ display:flex!important;align-items:stretch!important;justify-content:stretch!important;
+ overflow:auto!important;box-sizing:border-box!important;
+ background:radial-gradient(ellipse at 85% 0%,#173d72,#0b1e3c 58%,#06122a)!important;
+ border:0!important;border-radius:0!important;box-shadow:0 18px 55px #0008!important;
+}
+.preview.preview-expanded .app-window{
+ width:100%!important;max-width:none!important;height:100%!important;min-height:100%!important;
+ grid-template-columns:clamp(205px,19vw,290px) minmax(0,1fr)!important;
+ border-radius:18px!important;overflow:hidden!important;box-shadow:0 18px 50px #0006!important;
+}
+.preview.preview-expanded .app-side{padding:clamp(22px,2vw,34px) clamp(16px,1.4vw,24px)!important}
+.preview.preview-expanded .app-logo{font-size:clamp(16px,1.15vw,20px)!important;margin-bottom:clamp(26px,2.4vw,40px)!important}
+.preview.preview-expanded .app-nav{gap:clamp(8px,.75vw,13px)!important}
+.preview.preview-expanded .app-nav span{font-size:clamp(14px,1vw,17px)!important;padding:clamp(12px,.9vw,16px) clamp(12px,1vw,18px)!important;border-radius:10px!important}
+.preview.preview-expanded .app-content{
+ min-width:0!important;min-height:0!important;height:100%!important;overflow:auto!important;
+ padding:clamp(26px,2.5vw,44px)!important;
+}
+.preview.preview-expanded .app-top{padding-right:66px!important;margin-bottom:clamp(22px,1.8vw,32px)!important}
+.preview.preview-expanded .app-title{font-size:clamp(25px,2vw,36px)!important;line-height:1.2!important}
+.preview.preview-expanded .app-sub{font-size:clamp(14px,1.1vw,18px)!important}
+.preview.preview-expanded .demo-tag{font-size:clamp(11px,.8vw,14px)!important;padding:7px 13px!important}
+.preview.preview-expanded .app-kpis{gap:clamp(12px,1vw,18px)!important;margin-bottom:clamp(18px,1.4vw,26px)!important}
+.preview.preview-expanded .app-kpi{padding:clamp(16px,1.35vw,24px)!important;border-radius:14px!important}
+.preview.preview-expanded .app-kpi small,.preview.preview-expanded .app-kpi em{font-size:clamp(12px,.9vw,15px)!important}
+.preview.preview-expanded .app-kpi b{font-size:clamp(23px,1.8vw,32px)!important}
+.preview.preview-expanded .app-charts{gap:clamp(14px,1vw,20px)!important}
+.preview.preview-expanded .app-chart{padding:clamp(18px,1.5vw,26px)!important;min-height:clamp(250px,32vh,390px)!important}
+.preview.preview-expanded .chart-label{font-size:clamp(14px,1vw,17px)!important}
+.preview.preview-expanded .bar-chart{height:clamp(160px,20vh,240px)!important}
+.preview.preview-expanded .donut-demo{width:clamp(140px,11vw,190px)!important;height:clamp(140px,11vw,190px)!important}
+.preview.preview-expanded .workspace-screen{min-height:calc(100vh - 210px)!important}
+.preview.preview-expanded .workspace-grid{gap:14px!important;margin:18px 0!important}
+.preview.preview-expanded .workspace-stat{padding:18px!important}
+.preview.preview-expanded .workspace-stat small{font-size:13px!important}
+.preview.preview-expanded .workspace-stat b{font-size:22px!important}
+.preview.preview-expanded .workspace-table{font-size:14px!important}
+.preview.preview-expanded .workspace-table th{font-size:13px!important;padding:14px!important}
+.preview.preview-expanded .workspace-table td{padding:14px!important}
+.preview.preview-expanded .workspace-table button,.preview.preview-expanded .workspace-action{font-size:13px!important;padding:11px 15px!important}
+.preview.preview-expanded .workspace-search,.preview.preview-expanded .workspace-form input,.preview.preview-expanded .workspace-form select{font-size:14px!important;padding:12px 14px!important}
+.preview.preview-expanded .workspace-feedback{font-size:13px!important}
+.preview.preview-expanded .fullscreen-toggle{top:14px!important;right:14px!important;z-index:40!important;padding:9px 14px!important;font-size:13px!important}
+@media(max-width:760px){
+ .preview.preview-expanded{top:76px!important;padding:8px!important}
+ .preview.preview-expanded .app-window{grid-template-columns:88px minmax(0,1fr)!important;border-radius:12px!important}
+ .preview.preview-expanded .app-side{padding:12px 6px!important}
+ .preview.preview-expanded .app-logo{font-size:11px!important;margin-bottom:16px!important}
+ .preview.preview-expanded .app-nav{gap:5px!important}
+ .preview.preview-expanded .app-nav span{font-size:10px!important;padding:9px 5px!important;overflow-wrap:anywhere}
+ .preview.preview-expanded .app-content{padding:50px 12px 18px!important}
+ .preview.preview-expanded .app-top{padding-right:0!important}
+ .preview.preview-expanded .app-title{font-size:19px!important}
+ .preview.preview-expanded .app-sub{font-size:11px!important}
+ .preview.preview-expanded .app-kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .preview.preview-expanded .app-kpi{padding:10px!important}
+ .preview.preview-expanded .app-kpi b{font-size:18px!important}
+ .preview.preview-expanded .app-kpi small,.preview.preview-expanded .app-kpi em{font-size:10px!important}
+ .preview.preview-expanded .app-charts{grid-template-columns:1fr!important}
+ .preview.preview-expanded .app-chart{min-height:190px!important;padding:12px!important}
+ .preview.preview-expanded .workspace-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .preview.preview-expanded .workspace-table{font-size:11px!important}
+ .preview.preview-expanded .workspace-table th,.preview.preview-expanded .workspace-table td{padding:9px!important}
+ .preview.preview-expanded .fullscreen-toggle{top:8px!important;right:8px!important;padding:6px 9px!important;font-size:10px!important}
+}
+
+
+
+/* Alternância de tema exclusiva de cada protótipo. O restante do site não é afetado. */
+.prototype-theme-toggle{
+ position:absolute;z-index:9;top:52px;right:10px;min-height:34px;padding:0 11px;
+ display:inline-flex;align-items:center;justify-content:center;gap:6px;
+ border:1px solid #4b8bc5;border-radius:9px;background:#123967;color:#fff;
+ font:700 11px var(--font);box-shadow:0 4px 14px #0003;white-space:nowrap
+}
+.prototype-theme-toggle:hover{background:#087bdf;border-color:#00d4ff}
+.app-window.prototype-theme-dark{color-scheme:dark;background:#0b1e3c!important;color:#eaf4ff!important}
+.app-window.prototype-theme-dark :is(h1,h2,h3,h4,p,span,small,label,td,th,strong,b,em,li,dt,dd){color:#eaf4ff}
+.app-window.prototype-theme-dark .app-nav span{color:#a8bdd9}
+.app-window.prototype-theme-dark .app-nav span.active{color:#fff!important}
+.app-window.prototype-theme-light{color-scheme:dark;background:#0b1e3c!important;color:#60a5fa!important}
+.app-window.prototype-theme-light :is(h1,h2,h3,h4,p,span,small,label,td,th,strong,b,em,li,dt,dd){color:#60a5fa!important}
+.app-window.prototype-theme-light .app-logo,
+.app-window.prototype-theme-light .app-title,
+.app-window.prototype-theme-light .app-kpi b,
+.app-window.prototype-theme-light .workspace-stat b{color:#93c5fd!important}
+.app-window.prototype-theme-light .app-nav span.active{color:#bfdbfe!important;background:#0755a5!important}
+.app-window.prototype-theme-light .workspace-import-card{background:#0d2142!important;border-color:#29476f!important}
+.app-window.prototype-theme-light .workspace-import-drop{background:#102747!important;border-color:#4382b5!important;color:#60a5fa!important}
+.app-window.prototype-theme-light .workspace-import-select,
+.app-window.prototype-theme-light .workspace-search,
+.app-window.prototype-theme-light .workspace-form input,
+.app-window.prototype-theme-light .workspace-form select{background:#0b1e3c!important;color:#93c5fd!important;border-color:#35547d!important}
+.app-window.prototype-theme-light .workspace-action,
+.app-window.prototype-theme-light .workspace-table button{color:#bfdbfe!important}
+@media(max-width:760px){
+ .prototype-theme-toggle{top:48px;right:10px;min-height:29px;padding:0 7px;font-size:9px}
+}
+@media(max-width:420px){
+ .prototype-theme-toggle{top:45px;right:10px;min-height:26px;padding:0 5px;font-size:8px}
+ .prototype-theme-toggle .theme-icon{font-size:11px}
+}
+
+
+/* Cores dos textos são controladas somente pelo tema da janela do protótipo.
+   Os fundos e cartões permanecem no padrão azul-marinho nos dois modos. */
+.app-window.prototype-theme-dark,
+.app-window.prototype-theme-light{
+ background:#0b1e3c!important;
+ color-scheme:dark!important;
+}
+.app-window.prototype-theme-dark *{
+ color:#eaf4ff!important;
+}
+.app-window.prototype-theme-light *{
+ color:#69aefc!important;
+}
+.app-window.prototype-theme-dark .app-nav span.active{
+ color:#ffffff!important;
+}
+.app-window.prototype-theme-light .app-nav span.active{
+ color:#ffffff!important;
+}
+.app-window .prototype-theme-toggle,
+.app-window .prototype-theme-toggle * ,
+.app-window .fullscreen-toggle,
+.app-window .fullscreen-toggle *{
+ color:#ffffff!important;
+}
+.app-window.prototype-theme-light .app-kpi em,
+.app-window.prototype-theme-dark .app-kpi em{
+ color:#35d6b0!important;
+}
+.app-window.prototype-theme-light .app-nav span.active,
+.app-window.prototype-theme-dark .app-nav span.active{
+ background:#087bdf!important;
+}
+.app-window.prototype-theme-light input,
+.app-window.prototype-theme-light select,
+.app-window.prototype-theme-light textarea,
+.app-window.prototype-theme-dark input,
+.app-window.prototype-theme-dark select,
+.app-window.prototype-theme-dark textarea{
+ color-scheme:dark!important;
+}
+
+
+/* Controle de tema no cabeçalho somente enquanto a demonstração estiver expandida. */
+.prototype-theme-toggle.in-site-header{
+ position:static!important;top:auto!important;right:auto!important;z-index:auto!important;
+ min-height:46px;padding:0 16px;border-radius:999px;font-size:12px;
+ box-shadow:none;flex:0 0 auto;
+}
+.site-header .header-right{display:flex;align-items:center;justify-content:flex-end;gap:12px}
+.site-header .header-right .prototype-theme-toggle.in-site-header{display:inline-flex}
+@media(max-width:760px){
+ .prototype-theme-toggle.in-site-header{min-height:40px;padding:0 10px;font-size:10px}
+ .site-header .header-right{gap:7px}
+}
+@media(max-width:420px){
+ .prototype-theme-toggle.in-site-header{min-height:36px;padding:0 8px;font-size:9px}
+ .prototype-theme-toggle.in-site-header .theme-icon{font-size:12px}
+}
+/* No modo reduzido, afasta o selo DEMONSTRAÇÃO dos dois botões no canto superior. */
+.app-top .demo-tag{
+ position:relative;top:25px;flex:0 0 auto;
+}
+.app-top{margin-bottom:42px}
+@media(max-width:760px){
+ .app-top .demo-tag{top:27px}
+ .app-top{margin-bottom:48px}
+}
+@media(max-width:420px){
+ .app-top .demo-tag{top:30px;font-size:8px}
+ .app-top{margin-bottom:52px}
+}
+/* Ao expandir, mantém o mesmo cabeçalho visual do site e reserva o espaço do painel. */
+.preview.preview-expanded{top:92px!important}
+.preview.preview-expanded .app-top .demo-tag{top:18px}
+.preview.preview-expanded .app-top{margin-bottom:clamp(34px,3vw,48px)!important}
+
+
+/* Revisão final dos temas: escuro mantém o padrão azul-marinho; claro inverte superfícies e tipografia. */
+.app-window.prototype-theme-dark{
+ color-scheme:dark!important;background:#0b1e3c!important;color:#eaf4ff!important;
+}
+.app-window.prototype-theme-dark .app-side{background:#081a35!important;border-color:#1d3558!important}
+.app-window.prototype-theme-dark .app-content{background:#0b1e3c!important}
+.app-window.prototype-theme-dark .app-kpi{background:#172c4d!important;border-color:#29446c!important}
+.app-window.prototype-theme-dark .app-chart,
+.app-window.prototype-theme-dark .app-table{background:#142a4b!important;border-color:#29446c!important}
+.app-window.prototype-theme-dark .app-table-head{color:#eaf4ff!important}
+.app-window.prototype-theme-dark .app-table-row{color:#c4d5eb!important;border-color:#294263!important}
+.app-window.prototype-theme-dark .app-title,
+.app-window.prototype-theme-dark .chart-label,
+.app-window.prototype-theme-dark .app-logo,
+.app-window.prototype-theme-dark .app-kpi b{color:#eaf4ff!important}
+.app-window.prototype-theme-dark .app-sub,
+.app-window.prototype-theme-dark .app-nav span,
+.app-window.prototype-theme-dark .app-kpi small{color:#a8bdd9!important}
+.app-window.prototype-theme-dark .app-nav span.active{background:#087bdf!important;color:#fff!important}
+.app-window.prototype-theme-light{
+ color-scheme:light!important;background:#f3f6fb!important;color:#172943!important;
+}
+.app-window.prototype-theme-light .app-side{background:#e5edf7!important;border-color:#c5d3e5!important}
+.app-window.prototype-theme-light .app-content{background:#f3f6fb!important}
+.app-window.prototype-theme-light .app-kpi{background:#fff!important;border-color:#d4deeb!important}
+.app-window.prototype-theme-light .app-chart,
+.app-window.prototype-theme-light .app-table{background:#fff!important;border-color:#d4deeb!important}
+.app-window.prototype-theme-light .app-title,
+.app-window.prototype-theme-light .chart-label,
+.app-window.prototype-theme-light .app-logo,
+.app-window.prototype-theme-light .app-kpi b{color:#172943!important}
+.app-window.prototype-theme-light .app-sub,
+.app-window.prototype-theme-light .app-nav span,
+.app-window.prototype-theme-light .app-kpi small{color:#536781!important}
+.app-window.prototype-theme-light .app-nav span.active{background:#087bdf!important;color:#fff!important}
+.app-window.prototype-theme-light .app-table-head{color:#203b5c!important}
+.app-window.prototype-theme-light .app-table-row{color:#405875!important;border-color:#dbe4ef!important}
+.app-window.prototype-theme-light .app-kpi em{color:#07866b!important}
+.app-window.prototype-theme-light .app-table .ok{color:#07866b!important}
+.app-window.prototype-theme-light .app-table .wait{color:#9a6500!important}
+.app-window.prototype-theme-light .workspace-import-card,
+.app-window.prototype-theme-light .workspace-panel,
+.app-window.prototype-theme-light .workspace-stat{background:#fff!important;border-color:#d4deeb!important}
+.app-window.prototype-theme-light .workspace-search,
+.app-window.prototype-theme-light .workspace-form input,
+.app-window.prototype-theme-light .workspace-form select,
+.app-window.prototype-theme-light .workspace-import-select{background:#fff!important;color:#172943!important;border-color:#c5d3e5!important}
+.app-window.prototype-theme-light .workspace-import-drop{background:#edf3fa!important;border-color:#9db4d0!important;color:#203b5c!important}
+.app-window.prototype-theme-light :is(h1,h2,h3,h4,p,span,small,label,td,th,strong,b,em,li,dt,dd){color:inherit}
+.app-window.prototype-theme-light .app-nav span.active,
+.app-window.prototype-theme-light .prototype-theme-toggle,
+.app-window.prototype-theme-light .fullscreen-toggle{color:#fff!important}
+.app-window .prototype-theme-toggle,
+.app-window .fullscreen-toggle{background:#123967!important;color:#fff!important}
+
+/* Corrige o mapa de integrações: três colunas com altura real, sem invadir a tabela. */
+#panel-integracao .app-chart{min-height:320px!important;padding:clamp(16px,1.5vw,26px)!important}
+#panel-integracao .integration-flow{
+ display:grid!important;grid-template-columns:minmax(0,1fr) minmax(150px,.9fr) minmax(0,1fr)!important;
+ grid-template-areas:none!important;align-items:center!important;gap:clamp(12px,1vw,20px)!important;
+ height:auto!important;min-height:220px!important;margin-top:12px!important;
+}
+#panel-integracao .integration-flow>div:first-child,
+#panel-integracao .integration-flow>div:last-child{
+ display:grid!important;gap:12px!important;align-content:center!important;
+}
+#panel-integracao .integration-flow>div:nth-child(2){
+ min-height:110px!important;display:flex!important;flex-direction:column!important;
+ align-items:center!important;justify-content:center!important;padding:20px 12px!important;
+}
+#panel-integracao .integration-flow .app-kpi{
+ min-height:58px!important;display:flex!important;align-items:center!important;justify-content:center!important;
+ padding:12px!important;font-size:clamp(13px,.9vw,17px)!important;
+}
+#panel-integracao .app-table{margin-top:16px!important}
+#panel-integracao .app-table-head,#panel-integracao .app-table-row{
+ grid-template-columns:1.1fr 1.2fr .8fr .7fr!important;
+ font-size:clamp(11px,.72vw,14px)!important;padding:11px 7px!important;gap:10px!important;
+}
+#panel-integracao .app-chart .chart-label{font-size:clamp(15px,1vw,19px)!important}
+#panel-operacional .app-kpi,
+#panel-automacao .app-kpi{padding:clamp(16px,1.2vw,24px)!important}
+#panel-operacional .app-kpi small,
+#panel-automacao .app-kpi small{font-size:clamp(12px,.8vw,15px)!important}
+#panel-operacional .app-kpi b,
+#panel-automacao .app-kpi b{font-size:clamp(20px,1.45vw,29px)!important}
+#panel-operacional .app-kpi em,
+#panel-automacao .app-kpi em{font-size:clamp(11px,.75vw,14px)!important}
+#panel-operacional .app-table-head,#panel-operacional .app-table-row,
+#panel-automacao .app-table-head,#panel-automacao .app-table-row{
+ font-size:clamp(11px,.72vw,14px)!important;padding:11px 7px!important;gap:10px!important;
+}
+#panel-operacional .app-title,#panel-automacao .app-title,#panel-integracao .app-title{
+ font-size:clamp(24px,1.8vw,34px)!important
+}
+#panel-operacional .app-sub,#panel-automacao .app-sub,#panel-integracao .app-sub{
+ font-size:clamp(13px,.95vw,17px)!important
+}
+@media(max-width:760px){
+ #panel-integracao .app-chart{min-height:0!important}
+ #panel-integracao .integration-flow{
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+  grid-template-areas:"sources targets" "api api"!important;
+  min-height:0!important;gap:8px!important
+ }
+ #panel-integracao .integration-flow>div:first-child{grid-area:sources!important}
+ #panel-integracao .integration-flow>div:nth-child(2){grid-area:api!important;min-height:54px!important}
+ #panel-integracao .integration-flow>div:last-child{grid-area:targets!important}
+ #panel-integracao .integration-flow .app-kpi{min-height:38px!important;font-size:11px!important;padding:7px 4px!important}
+ #panel-integracao .app-table-head,#panel-integracao .app-table-row{font-size:8px!important;padding:6px 2px!important}
+ #panel-operacional .app-table-head,#panel-operacional .app-table-row,
+ #panel-automacao .app-table-head,#panel-automacao .app-table-row{font-size:8px!important;padding:6px 2px!important}
+}
+
+
+/* Neutraliza regras antigas de tipografia azul e aplica a inversão real no modo claro. */
+.app-window.prototype-theme-light *{color:#172943!important}
+.app-window.prototype-theme-light .app-sub,
+.app-window.prototype-theme-light .app-nav span,
+.app-window.prototype-theme-light .app-kpi small{color:#536781!important}
+.app-window.prototype-theme-light .app-table-head{color:#203b5c!important}
+.app-window.prototype-theme-light .app-table-row{color:#405875!important}
+.app-window.prototype-theme-light .app-nav span.active,
+.app-window.prototype-theme-light .prototype-theme-toggle,
+.app-window.prototype-theme-light .fullscreen-toggle,
+.app-window.prototype-theme-light .integration-flow>div:nth-child(2),
+.app-window.prototype-theme-light .integration-flow>div:nth-child(2) *{color:#fff!important}
+.app-window.prototype-theme-light .app-kpi em,
+.app-window.prototype-theme-light .app-table .ok{color:#07866b!important}
+.app-window.prototype-theme-light .app-table .wait{color:#9a6500!important}
+.app-window.prototype-theme-light .demo-tag{color:#0876a8!important}
+
+
+/* Correção de contraste e componentes do protótipo nos dois temas.
+   O tema é isolado por .app-window e não depende das variáveis do site. */
+.app-window.prototype-theme-dark{
+ --panel:#102846;--surface:#0b1f39;--line:#315078;--muted:#a9bfdc;
+ color-scheme:dark!important;
+}
+.app-window.prototype-theme-dark .workspace-import-card{
+ background:#102846!important;border:1px solid #315078!important;color:#eaf4ff!important;
+}
+.app-window.prototype-theme-dark .workspace-import-heading,
+.app-window.prototype-theme-dark .workspace-import-heading b,
+.app-window.prototype-theme-dark .workspace-import-label,
+.app-window.prototype-theme-dark .workspace-import-drop b,
+.app-window.prototype-theme-dark .workspace-import-symbol{color:#eaf4ff!important}
+.app-window.prototype-theme-dark .workspace-import-heading span,
+.app-window.prototype-theme-dark .workspace-import-note,
+.app-window.prototype-theme-dark .workspace-import-drop span{color:#b6c9e2!important}
+.app-window.prototype-theme-dark .workspace-import-select{
+ background:#0b1f39!important;color:#eaf4ff!important;border:1px solid #45658e!important;
+}
+.app-window.prototype-theme-dark .workspace-import-drop{
+ background:#0d2342!important;border-color:#4b729e!important;color:#eaf4ff!important;
+}
+.app-window.prototype-theme-dark .workspace-import-drop b{color:#eaf4ff!important}
+.app-window.prototype-theme-dark .workspace-import-card .workspace-feedback{color:#66e2c1!important}
+.app-window.prototype-theme-dark .workspace-action:not(.primary),
+.app-window.prototype-theme-dark .workspace-table button{
+ background:#18385f!important;border:1px solid #45658e!important;color:#eaf4ff!important;
+}
+.app-window.prototype-theme-dark .workspace-export-menu,
+.app-window.prototype-theme-dark .row-action-menu{
+ background:#102747!important;border-color:#45658e!important;
+}
+.app-window.prototype-theme-dark .workspace-export-menu button,
+.app-window.prototype-theme-dark .row-action-menu button{color:#eaf4ff!important}
+.app-window.prototype-theme-dark .workspace-status-options label{
+ background:#0d2342!important;border-color:#45658e!important;color:#eaf4ff!important;
+}
+
+.app-window.prototype-theme-light{
+ --panel:#ffffff;--surface:#f7faff;--line:#cbd8e8;--muted:#536781;
+ color-scheme:light!important;
+}
+.app-window.prototype-theme-light .workspace-import-card{
+ background:#ffffff!important;border:1px solid #cbd8e8!important;color:#172943!important;
+ box-shadow:0 14px 34px rgba(20,45,80,.12)!important;
+}
+.app-window.prototype-theme-light .workspace-import-heading,
+.app-window.prototype-theme-light .workspace-import-heading b,
+.app-window.prototype-theme-light .workspace-import-label,
+.app-window.prototype-theme-light .workspace-import-drop b{color:#172943!important}
+.app-window.prototype-theme-light .workspace-import-heading span,
+.app-window.prototype-theme-light .workspace-import-note,
+.app-window.prototype-theme-light .workspace-import-drop span{color:#536781!important}
+.app-window.prototype-theme-light .workspace-import-select{
+ background:#fff!important;color:#172943!important;border:1px solid #b9c9dd!important;
+}
+.app-window.prototype-theme-light .workspace-import-select option{background:#fff!important;color:#172943!important}
+.app-window.prototype-theme-light .workspace-import-drop{
+ background:#f1f6fc!important;border:1px dashed #9db4d0!important;color:#172943!important;
+}
+.app-window.prototype-theme-light .workspace-import-symbol{color:#087bdf!important}
+.app-window.prototype-theme-light .workspace-import-card .workspace-feedback{color:#08765f!important}
+.app-window.prototype-theme-light .workspace-action:not(.primary),
+.app-window.prototype-theme-light .workspace-table button{
+ background:#e8f0fa!important;border:1px solid #b8c9de!important;color:#17395f!important;
+}
+.app-window.prototype-theme-light .workspace-action.primary,
+.app-window.prototype-theme-light .workspace-import-drop .workspace-action.primary{
+ background:linear-gradient(120deg,#087bdf,#00a9cf)!important;border:0!important;color:#fff!important;
+}
+.app-window.prototype-theme-light .workspace-export-menu,
+.app-window.prototype-theme-light .row-action-menu{
+ background:#fff!important;border:1px solid #cbd8e8!important;box-shadow:0 12px 28px #1b355522!important;
+}
+.app-window.prototype-theme-light .workspace-export-menu button,
+.app-window.prototype-theme-light .row-action-menu button{color:#17395f!important}
+.app-window.prototype-theme-light .workspace-export-menu button:hover,
+.app-window.prototype-theme-light .row-action-menu button:hover{background:#e8f0fa!important}
+.app-window.prototype-theme-light .workspace-status-options label{
+ background:#f5f8fc!important;border-color:#c4d2e3!important;color:#17395f!important;
+}
+.app-window.prototype-theme-light .workspace-status-options label:has(input:checked){
+ background:#e3f1ff!important;border-color:#1686d9!important;color:#075a9d!important;
+}
+.app-window.prototype-theme-light .workspace-form{
+ background:#fff!important;border-color:#cbd8e8!important;
+}
+.app-window.prototype-theme-light .workspace-form input,
+.app-window.prototype-theme-light .workspace-form select,
+.app-window.prototype-theme-light .workspace-search{
+ background:#fff!important;color:#172943!important;border-color:#b9c9dd!important;
+}
+.app-window.prototype-theme-light .workspace-form input::placeholder,
+.app-window.prototype-theme-light .workspace-search::placeholder{color:#74869d!important}
+.app-window.prototype-theme-light .workspace-stat{
+ background:#fff!important;border-color:#d4deeb!important;
+}
+.app-window.prototype-theme-light .workspace-stat small{color:#536781!important}
+.app-window.prototype-theme-light .workspace-stat b{color:#172943!important}
+.app-window.prototype-theme-light .workspace-empty{color:#536781!important}
+.app-window.prototype-theme-light .workspace-table th{
+ background:#e8f0fa!important;color:#17395f!important;border-color:#cbd8e8!important;
+}
+.app-window.prototype-theme-light .workspace-table td{
+ background:#fff!important;color:#405875!important;border-color:#dbe4ef!important;
+}
+.app-window.prototype-theme-light .workspace-table tr:hover td{background:#f2f7fd!important}
+.app-window.prototype-theme-light .workspace-table button{
+ background:#e8f0fa!important;color:#17395f!important;border-color:#b8c9de!important;
+}
+.app-window.prototype-theme-light .workspace-table button.danger,
+.app-window.prototype-theme-light .row-action-menu button.danger{color:#b42318!important}
+.app-window.prototype-theme-light .prototype-theme-toggle{
+ background:#e8f2fc!important;border-color:#9bb8d8!important;color:#17395f!important;
+}
+.app-window.prototype-theme-light .prototype-theme-toggle:hover{
+ background:#d7eaff!important;border-color:#1686d9!important;
+}
+.app-window.prototype-theme-light .fullscreen-toggle{
+ background:#e8f2fc!important;border-color:#9bb8d8!important;color:#17395f!important;
+}
+.app-window.prototype-theme-light .fullscreen-toggle:hover{
+ background:#d7eaff!important;border-color:#1686d9!important;
+}
+.app-window.prototype-theme-dark .prototype-theme-toggle,
+.app-window.prototype-theme-dark .fullscreen-toggle{
+ background:#123967!important;border-color:#4b8bc5!important;color:#fff!important;
+}
+.app-window.prototype-theme-dark .prototype-theme-toggle *,
+.app-window.prototype-theme-dark .fullscreen-toggle *{color:#fff!important}
+
+
+/* Contraste do percentual no centro do gráfico de rosca. */
+.app-window.prototype-theme-dark .donut-demo:after{
+ background:#142a4b!important;color:#eaf4ff!important;
+}
+.app-window.prototype-theme-light .donut-demo:after{
+ background:#ffffff!important;color:#172943!important;
+ box-shadow:0 0 0 1px #d7e2ef;
+}
+
+
+/* Modais acompanham o tema ativo de cada protótipo. */
+.app-window.prototype-theme-dark .workspace-modal-dialog{
+ background:linear-gradient(145deg,#102747 0%,#0b1e3c 100%)!important;
+ border-color:#29476f!important;color:#eaf4ff!important;
+}
+.app-window.prototype-theme-dark .workspace-modal-header{
+ background:#142d50!important;border-color:#29476f!important;
+}
+.app-window.prototype-theme-dark .workspace-modal-header h3,
+.app-window.prototype-theme-dark .workspace-detail-item strong{color:#f1f7ff!important}
+.app-window.prototype-theme-dark .workspace-modal-form label,
+.app-window.prototype-theme-dark .workspace-status-field legend,
+.app-window.prototype-theme-dark .workspace-detail-item span{color:#a9bfdc!important}
+.app-window.prototype-theme-dark .workspace-modal-form input,
+.app-window.prototype-theme-dark .workspace-modal-form select{
+ background:#0d2342!important;color:#eaf4ff!important;border-color:#35547d!important;
+}
+.app-window.prototype-theme-dark .workspace-modal-form input::placeholder{color:#8199b8!important}
+.app-window.prototype-theme-dark .workspace-modal-close{
+ background:#123967!important;color:#eaf7ff!important;border-color:#2878b9!important;
+}
+.app-window.prototype-theme-dark .workspace-modal-actions .workspace-action:not(.primary){
+ background:#e8f0fa!important;color:#17395f!important;border-color:#c3d3e6!important;
+}
+.app-window.prototype-theme-dark .workspace-modal-actions .workspace-action.primary{
+ background:linear-gradient(120deg,#007bff,#00bfe8)!important;color:#fff!important;
+}
+.app-window.prototype-theme-dark .workspace-detail-item{border-color:#29476f!important}
+.app-window.prototype-theme-dark .workspace-status-options label{
+ background:#0d2342!important;color:#eaf4ff!important;border-color:#35547d!important;
+}
+.app-window.prototype-theme-light .workspace-modal-backdrop{
+ background:rgba(15,35,62,.42)!important;backdrop-filter:blur(5px);
+}
+.app-window.prototype-theme-light .workspace-modal-dialog{
+ background:#fff!important;border:1px solid #cbd8e8!important;color:#172943!important;
+ box-shadow:0 22px 58px rgba(23,48,78,.24)!important;
+}
+.app-window.prototype-theme-light .workspace-modal-header{
+ background:#edf4fc!important;border-bottom:1px solid #d4dfed!important;
+}
+.app-window.prototype-theme-light .workspace-modal-header h3{color:#17395f!important}
+.app-window.prototype-theme-light .workspace-modal-close{
+ background:#e4edf8!important;border:1px solid #b9c9dd!important;color:#17395f!important;
+}
+.app-window.prototype-theme-light .workspace-modal-close:hover{
+ background:#d5e8fb!important;border-color:#1686d9!important;color:#075a9d!important;
+}
+.app-window.prototype-theme-light .workspace-modal-form label,
+.app-window.prototype-theme-light .workspace-status-field legend{
+ color:#405875!important;
+}
+.app-window.prototype-theme-light .workspace-modal-form input,
+.app-window.prototype-theme-light .workspace-modal-form select{
+ background:#fff!important;color:#172943!important;border:1px solid #b9c9dd!important;
+}
+.app-window.prototype-theme-light .workspace-modal-form input::placeholder{color:#8494a8!important}
+.app-window.prototype-theme-light .workspace-modal-form input:focus,
+.app-window.prototype-theme-light .workspace-modal-form select:focus{
+ border-color:#1686d9!important;box-shadow:0 0 0 3px rgba(22,134,217,.14)!important;
+}
+.app-window.prototype-theme-light .workspace-modal-form select option{
+ background:#fff!important;color:#172943!important;
+}
+.app-window.prototype-theme-light .workspace-modal-actions .workspace-action:not(.primary){
+ background:#e8f0fa!important;border:1px solid #b8c9de!important;color:#17395f!important;
+}
+.app-window.prototype-theme-light .workspace-modal-actions .workspace-action.primary{
+ background:linear-gradient(120deg,#087bdf,#00a9cf)!important;border:0!important;color:#fff!important;
+}
+.app-window.prototype-theme-light .workspace-detail-item{
+ border-color:#dbe4ef!important;
+}
+.app-window.prototype-theme-light .workspace-detail-item span{color:#536781!important}
+.app-window.prototype-theme-light .workspace-detail-item strong{color:#17395f!important}
+.app-window.prototype-theme-light .workspace-status-options label{
+ background:#f5f8fc!important;border:1px solid #c4d2e3!important;color:#17395f!important;
+}
+.app-window.prototype-theme-light .workspace-status-options label:has(input:checked){
+ background:#e3f1ff!important;border-color:#1686d9!important;color:#075a9d!important;
+}
+.app-window.prototype-theme-light .workspace-status-options input{accent-color:#087bdf!important}
+@media(max-width:480px){
+ .workspace-modal-actions .workspace-action{min-height:38px}
+ .workspace-modal-form input,.workspace-modal-form select{font-size:13px!important}
+}
+
+
+/* O modal pertence à aplicação: cobre somente a janela do sistema, nunca a página do site. */
+.app-window{position:relative!important}
+.app-window .workspace-modal{
+ position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+ min-height:100%!important;z-index:10050!important;
+ padding:clamp(12px,2vw,28px)!important;
+}
+.app-window .workspace-modal-backdrop{
+ position:absolute!important;inset:0!important;border-radius:inherit!important;
+ background:rgba(2,9,22,.78)!important;backdrop-filter:blur(4px)!important;
+}
+.app-window.prototype-theme-light .workspace-modal-backdrop{
+ background:rgba(15,35,62,.38)!important;backdrop-filter:blur(4px)!important;
+}
+.app-window .workspace-modal-dialog{
+ width:min(520px,calc(100% - 24px))!important;
+ max-height:calc(100% - 24px)!important;
+}
+@media(max-width:600px){
+ .app-window .workspace-modal{padding:10px!important}
+ .app-window .workspace-modal-dialog{width:100%!important;max-height:calc(100% - 12px)!important}
+}
+
+
+/* Selo DEMONSTRAÇÃO ao lado esquerdo do botão Expandir, em todos os tamanhos */
+.app-window .app-top .demo-tag{
+ position:absolute!important;
+ top:10px!important;
+ right:104px!important;
+ z-index:7;
+ transform:none!important;
+ white-space:nowrap;
+ margin:0!important;
+}
+@media(max-width:760px){
+ .app-window .app-top .demo-tag{
+  top:7px!important;
+  right:52px!important;
+ }
+}
+@media(max-width:420px){
+ .app-window .app-top .demo-tag{
+  top:7px!important;
+  right:49px!important;
+  font-size:6px!important;
+  letter-spacing:.45px!important;
+  padding:3px 5px!important;
+ }
+}
+
+
+/* Controles do protótipo: lado a lado em desktop e mobile */
+.app-window > .fullscreen-toggle{
+ top:10px!important;
+ right:10px!important;
+}
+.app-window > .prototype-theme-toggle:not(.in-site-header){
+ top:10px!important;
+ right:120px!important;
+}
+@media(max-width:760px){
+ .app-window > .fullscreen-toggle{
+  top:10px!important;
+  right:8px!important;
+  width:34px!important;
+  min-width:34px!important;
+  height:34px!important;
+  min-height:34px!important;
+  padding:0!important;
+  gap:0!important;
+  font-size:0!important;
+ }
+ .app-window > .fullscreen-toggle::before{
+  content:"⛶";
+  display:block;
+  font-size:20px;
+  line-height:1;
+ }
+ .app-window > .fullscreen-toggle span{display:none!important}
+ .app-window > .prototype-theme-toggle:not(.in-site-header){
+  top:10px!important;
+  right:50px!important;
+  width:34px!important;
+  min-width:34px!important;
+  height:34px!important;
+  min-height:34px!important;
+  padding:0!important;
+  gap:0!important;
+  font-size:0!important;
+ }
+ .app-window > .prototype-theme-toggle:not(.in-site-header) .theme-icon{
+  display:block!important;
+  font-size:18px!important;
+  line-height:1;
+ }
+ .app-window > .prototype-theme-toggle:not(.in-site-header) .theme-label{display:none!important}
+}
+@media(max-width:420px){
+ .app-window > .fullscreen-toggle,
+ .app-window > .prototype-theme-toggle:not(.in-site-header){
+  top:9px!important;
+  height:32px!important;
+  min-height:32px!important;
+  width:32px!important;
+  min-width:32px!important;
+ }
+ .app-window > .fullscreen-toggle{right:7px!important}
+ .app-window > .prototype-theme-toggle:not(.in-site-header){right:45px!important}
+}
+
+
+/* Correção dos controles mobile: ícone único de expandir e tema lado a lado */
+@media(max-width:760px){
+ .app-window > .fullscreen-toggle{
+  top:10px!important;right:8px!important;left:auto!important;
+  width:34px!important;min-width:34px!important;height:34px!important;min-height:34px!important;
+  padding:0!important;font-size:0!important;gap:0!important;
+ }
+ .app-window > .fullscreen-toggle::before{content:""!important;display:none!important}
+ .app-window > .fullscreen-toggle span{display:none!important}
+ .app-window > .fullscreen-toggle::after{
+  content:"";width:17px;height:17px;display:block;
+  border:2px solid currentColor;border-radius:2px;
+  clip-path:polygon(0 0,40% 0,40% 12%,12% 12%,12% 40%,0 40%,0 0,100% 0,100% 40%,88% 40%,88% 12%,60% 12%,60% 0,100% 0,100% 100%,60% 100%,60% 88%,88% 88%,88% 60%,100% 60%,100% 100%,0 100%,0 60%,12% 60%,12% 88%,40% 88%,40% 100%,0 100%);
+ }
+ .app-window > .prototype-theme-toggle:not(.in-site-header){
+  top:10px!important;right:50px!important;left:auto!important;
+  width:34px!important;min-width:34px!important;height:34px!important;min-height:34px!important;
+  padding:0!important;font-size:0!important;gap:0!important;
+ }
+ .app-window > .prototype-theme-toggle:not(.in-site-header) .theme-icon{display:block!important;font-size:18px!important}
+ .app-window > .prototype-theme-toggle:not(.in-site-header) .theme-label{display:none!important}
+ .app-window .app-content{padding-top:82px!important}
+}
+@media(max-width:420px){
+ .app-window > .fullscreen-toggle{top:9px!important;right:7px!important;width:32px!important;min-width:32px!important;height:32px!important;min-height:32px!important}
+ .app-window > .prototype-theme-toggle:not(.in-site-header){top:9px!important;right:45px!important;width:32px!important;min-width:32px!important;height:32px!important;min-height:32px!important}
+ .app-window .app-content{padding:82px 7px 13px!important}
+}
+
+
+/* Ajuste definitivo do ícone mobile: manter somente o glifo de expandir */
+@media(max-width:760px){
+ .app-window > .fullscreen-toggle::before{
+  content:"⛶"!important;display:block!important;
+  width:auto!important;height:auto!important;
+  border:0!important;border-radius:0!important;
+  clip-path:none!important;font-family:Arial,sans-serif!important;
+  font-size:22px!important;line-height:1!important;
+ }
+ .app-window > .fullscreen-toggle::after{content:none!important;display:none!important}
+ .app-window > .fullscreen-toggle span{display:none!important}
+}
+@media(max-width:420px){
+ .app-window > .fullscreen-toggle::before{font-size:21px!important}
+}
+
+
+/* Botão expandir/recolher mobile: usa exclusivamente o SVG alternado pelo JavaScript */
+@media(max-width:760px){
+ .app-window > .fullscreen-toggle::before,
+ .app-window > .fullscreen-toggle::after{
+  content:none!important;display:none!important;
+ }
+ .app-window > .fullscreen-toggle svg{
+  display:block!important;width:21px!important;height:21px!important;
+  min-width:21px!important;min-height:21px!important;
+ }
+ .app-window > .fullscreen-toggle span{display:none!important}
+}
+@media(max-width:420px){
+ .app-window > .fullscreen-toggle svg{
+  width:20px!important;height:20px!important;
+  min-width:20px!important;min-height:20px!important;
+ }
+}
+
+
+/* Cabeçalho padronizado com a página Diagnóstico */
+.site-header{height:76px;position:sticky;top:0;z-index:100;background:rgba(8,20,42,.95);box-shadow:0 1px 0 rgba(255,255,255,.08),0 12px 32px -24px #0009;color:#fff}
+.site-header .header-inner{height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.site-header .brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:#fff}
+.site-header .brand img{width:40px;height:40px;border-radius:50%;box-shadow:0 0 0 1px rgba(0,212,255,.35),0 0 24px rgba(0,212,255,.25)}
+.site-header .brand__name{font:700 1.12rem var(--display);letter-spacing:-.01em}
+.site-header .brand__name span{font-weight:500;color:var(--cyan)}
+.exp-nav{display:flex;align-items:center;gap:22px}
+.exp-nav a{color:rgba(255,255,255,.78);text-decoration:none;font-size:14px;font-weight:600}
+.exp-nav a:hover,.exp-nav a[aria-current=page]{color:#fff}
+.exp-nav a[aria-current=page]{position:relative}
+.exp-nav a[aria-current=page]:after{content:"";position:absolute;left:50%;bottom:-9px;width:16px;height:2px;border-radius:2px;background:var(--grad);transform:translateX(-50%)}
+.exp-nav .btn{color:#fff}
+.site-header .header-right{display:flex;align-items:center;gap:12px}
+.site-header .back-to-site{display:none;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 16px;border:1px solid #00d4ff66;border-radius:999px;background:#ffffff0b;color:#fff;text-decoration:none;font-size:13px;font-weight:700;white-space:nowrap}
+.site-header .header-right.is-expanded .back-to-site{display:inline-flex}
+.site-header .back-to-site:hover{background:#ffffff18;border-color:var(--cyan)}
+@media(max-width:640px){.site-header .exp-nav{gap:10px}.site-header .exp-nav a:not(.btn){display:none}.site-header .exp-nav .btn{padding:10px 15px}}
+
+/* Cabeçalho alinhado visualmente ao Diagnóstico Digital */
+.site-header.nav--solid{height:76px;background:rgba(8,20,42,.95);box-shadow:0 1px 0 rgba(255,255,255,.08),0 12px 32px -24px #0009}
+.site-header .header-inner{width:min(100% - 40px,1200px);height:100%;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.site-header .brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:#fff}
+.site-header .brand img{display:block;width:40px;height:40px;flex:0 0 40px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1px rgba(0,212,255,.35),0 0 24px rgba(0,212,255,.25)}
+.site-header .brand__name{font:700 1.12rem var(--display);letter-spacing:-.01em;white-space:nowrap}
+.site-header .brand__name span{font-weight:500;color:var(--cyan)}
+.site-header .exp-nav{display:flex;align-items:center;gap:2px}
+.site-header .exp-nav a{display:inline-flex;align-items:center;justify-content:center;color:rgba(255,255,255,.82);text-decoration:none;font-size:13px;font-weight:600;padding:9px 10px;border-radius:999px;white-space:nowrap;transition:background .2s,color .2s}
+.site-header .exp-nav a:hover,.site-header .exp-nav a[aria-current=page]:not(.btn){color:#fff;background:#ffffff12}
+.site-header .exp-nav a[aria-current=page]:not(.btn):after{content:"";position:absolute;width:16px;height:2px;bottom:5px;left:calc(50% - 8px);background:var(--grad);border-radius:2px}
+.site-header .exp-nav a[aria-current=page]:not(.btn){position:relative}
+.site-header .exp-nav .btn.btn--primary.btn--sm{min-height:44px;padding:0 18px;margin-left:5px;border:0;border-radius:999px;background:var(--grad);color:#fff;font-size:13px;font-weight:700;box-shadow:0 8px 22px rgba(0,123,255,.22)}
+.site-header .exp-nav .btn.btn--primary.btn--sm:hover{filter:brightness(1.08);background:var(--grad);color:#fff}
+@media(max-width:640px){.site-header .header-inner{width:calc(100% - 28px)}.site-header .exp-nav{gap:8px}.site-header .exp-nav a:not(.btn){display:none}.site-header .exp-nav .btn.btn--primary.btn--sm{min-height:42px;padding:0 15px}}
+
+
+/* Protótipos: ocultar a barra visual sem desativar a rolagem por toque/gesto */
+.preview,
+.preview *,
+.demo-panel .workspace-table-wrap,
+.demo-panel .workspace-modal-dialog,
+.demo-panel .app-content {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+.preview::-webkit-scrollbar,
+.preview *::-webkit-scrollbar,
+.demo-panel .workspace-table-wrap::-webkit-scrollbar,
+.demo-panel .workspace-modal-dialog::-webkit-scrollbar,
+.demo-panel .app-content::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+.nav__toggle{display:none;width:44px;height:44px;flex:0 0 44px;border-radius:12px;border:1px solid #ffffff35;background:#ffffff0b;position:relative;cursor:pointer}.nav__toggle span{position:absolute;left:12px;right:12px;height:2px;background:#fff;border-radius:2px;transition:transform .25s,top .25s,opacity .2s}.nav__toggle span:nth-child(1){top:14px}.nav__toggle span:nth-child(2){top:21px}.nav__toggle span:nth-child(3){top:28px}.nav.is-open .nav__toggle span:nth-child(1){top:21px;transform:rotate(45deg)}.nav.is-open .nav__toggle span:nth-child(2){opacity:0}.nav.is-open .nav__toggle span:nth-child(3){top:21px;transform:rotate(-45deg)}.exp-footer{background:#07162e;color:#d6e5f8;padding:24px 0;border-top:1px solid rgba(0,212,255,.2);margin-top:40px}.exp-footer .container{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px}.exp-footer a{color:#6dd9ff;text-decoration:none;font-weight:700}.exp-footer small{width:100%;color:#91a8c4}@media(max-width:760px){.nav__toggle{display:block}.site-header .nav__menu{position:absolute;top:88px;left:15px;right:15px;display:flex;flex-direction:column;align-items:stretch;gap:2px;padding:12px;background:#07162e;border:1px solid #ffffff24;border-radius:14px;box-shadow:0 18px 45px #0005;opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .2s,transform .2s,visibility .2s}.site-header.nav.is-open .nav__menu{opacity:1;visibility:visible;transform:none}.site-header .nav__menu a{padding:12px 14px;font-size:14px}.site-header .header-right{display:none}.exp-footer .container{align-items:flex-start;flex-direction:column}}\n</style>
+</head>
+<body>
+<header class="site-header nav nav--solid" id="nav"><div class="container header-inner nav__inner">
+<a class="brand" href="/fbsj-tecnologia-hml/" aria-label="Página inicial FBSJ"><img src="/fbsj-tecnologia-hml/assets/img/logo-96.png" alt="" width="40" height="40"><span class="brand__name">FBSJ <span>Tecnologia</span></span></a>
+<nav class="exp-nav nav__menu" id="menu" aria-label="Navegação principal"><a href="/fbsj-tecnologia-hml/" data-nav>Início</a><a href="/fbsj-tecnologia-hml/solucoes/" data-nav>Soluções</a><a href="/fbsj-tecnologia-hml/demonstracoes/" aria-current="page" data-nav>Demonstrações</a><a href="/fbsj-tecnologia-hml/diagnostico/" data-nav>Diagnóstico</a><a href="/fbsj-tecnologia-hml/#contato" data-nav>Contato</a></nav>
+<button class="nav__toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+<div class="header-right"><a class="back-to-site" href="/fbsj-tecnologia-hml/" aria-label="Voltar ao site principal">← <span>Voltar ao site</span></a></div>
+</div></header>
+<main><div class="container">
+<section class="intro"><div class="eyebrow">Soluções digitais em demonstração</div><h1>Conheça o que podemos criar <span style="background:var(--grad);background-clip:text;color:transparent">para você</span></h1><p>Os projetos abaixo são <strong>demonstrações próprias da FBSJ</strong>, criadas para ilustrar tipos de solução. Não representam clientes reais.</p></section>
+<div class="tabs-shell"><div class="tabs" role="tablist" aria-label="Demonstrações disponíveis">
+<button class="tab" role="tab" id="tab-contabil" aria-controls="panel-contabil" aria-selected="true" data-tab="contabil">Gestão contábil</button>
+<button class="tab" role="tab" id="tab-empresarial" aria-controls="panel-empresarial" aria-selected="false" data-tab="empresarial">Gestão empresarial</button>
+<button class="tab" role="tab" id="tab-integracao" aria-controls="panel-integracao" aria-selected="false" data-tab="integracao">Integração de sistemas</button>
+<button class="tab" role="tab" id="tab-automacao" aria-controls="panel-automacao" aria-selected="false" data-tab="automacao">Automação de processos</button>
+<button class="tab" role="tab" id="tab-operacional" aria-controls="panel-operacional" aria-selected="false" data-tab="operacional">Gestão operacional</button>
+</div></div>
+
+<section class="demo-panel active" id="panel-contabil" role="tabpanel" aria-labelledby="tab-contabil">
+<article class="demo-card"><div class="preview"><div class="app-window"><button class="prototype-theme-toggle" type="button" aria-label="Alternar tema do protótipo" title="Alternar tema"><span class="theme-icon">☀</span><span class="theme-label">Modo claro</span></button><button class="fullscreen-toggle" type="button" aria-label="Abrir demonstração em tela cheia" title="Tela cheia"> <span>Tela cheia</span></button>
+<aside class="app-side"><div class="app-logo">◉ FBSJ</div><div class="app-nav"><span class="active">Painel</span><span>Clientes</span><span>Financeiro</span><span>Obrigações</span><span>Relatórios</span><span>Importação</span></div></aside>
+<div class="app-content"><div class="app-top"><div><div class="app-title">Painel de gestão contábil</div><div class="app-sub">Visão financeira · dados demonstrativos</div></div></div>
+<div class="app-kpis"><div class="app-kpi"><small>Receita mensal</small><b id="miniRevenue">R$ 48,7 mil</b><em>▲ 12,8%</em></div><div class="app-kpi"><small>Despesas</small><b>R$ 18,4 mil</b><em>▼ 3,2%</em></div><div class="app-kpi"><small>Resultado</small><b>R$ 30,3 mil</b><em>▲ 16,4%</em></div><div class="app-kpi"><small>Clientes ativos</small><b>128</b><em>▲ 8 novos</em></div></div>
+<div class="app-charts"><div class="app-chart"><div class="chart-label">Receitas e despesas por mês</div><div class="bar-chart"><i style="height:38%"></i><i style="height:49%"></i><i style="height:43%"></i><i style="height:62%"></i><i style="height:56%"></i><i style="height:73%"></i><i style="height:68%"></i><i style="height:84%"></i><i style="height:77%"></i><i style="height:95%"></i></div></div><div class="app-chart"><div class="chart-label">Carteira por segmento</div><div class="donut-demo"></div></div></div>
+</div>
+</div></div>
+<div class="demo-info"><span class="demo-badge">DEMONSTRAÇÃO INTERATIVA</span><h2>Gestão para escritórios de contabilidade</h2><p>Indicadores financeiros, acompanhamento de clientes, receitas, despesas e relatórios em um painel centralizado. Importe uma planilha para experimentar a atualização dos dados.</p><div class="tech">.NET&nbsp; · &nbsp;Angular&nbsp; · &nbsp;SQL Server&nbsp; · &nbsp;Excel</div><div class="info-actions"><a class="btn btn-primary" href="mailto:contato@fbsj-tecnologia.com.br?subject=Interesse%20na%20demonstra%C3%A7%C3%A3o%20de%20gest%C3%A3o%20cont%C3%A1bil">Quero uma solução assim →</a></div></div></article>
+</section>
+
+<section class="demo-panel" id="panel-empresarial" role="tabpanel" aria-labelledby="tab-empresarial">
+<article class="demo-card"><div class="preview"><div class="app-window"><button class="prototype-theme-toggle" type="button" aria-label="Alternar tema do protótipo" title="Alternar tema"><span class="theme-icon">☀</span><span class="theme-label">Modo claro</span></button><button class="fullscreen-toggle" type="button" aria-label="Abrir demonstração em tela cheia" title="Tela cheia">⛶ <span>Tela cheia</span></button><aside class="app-side"><div class="app-logo">◉ FBSJ</div><div class="app-nav"><span class="active">Painel</span><span>Vendas</span><span>Financeiro</span><span>Estoque</span><span>Relatórios</span><span>Configurações</span><span>Importação</span></div></aside><div class="app-content"><div class="app-top"><div><div class="app-title">Dashboard de gestão empresarial</div><div class="app-sub">Visão consolidada · dados demonstrativos</div></div></div><div class="app-kpis"><div class="app-kpi"><small>Pedidos no mês</small><b>1.284</b><em>▲ 12%</em></div><div class="app-kpi"><small>Ticket médio</small><b>R$ 412</b><em>▲ 4%</em></div><div class="app-kpi"><small>Prazo médio</small><b>2,3 d</b><em>▼ 0,4 d</em></div><div class="app-kpi"><small>Satisfação</small><b>94%</b><em>▲ 2 p.p.</em></div></div><div class="app-charts"><div class="app-chart"><div class="chart-label">Faturamento por mês</div><div class="bar-chart"><i style="height:35%"></i><i style="height:43%"></i><i style="height:50%"></i><i style="height:48%"></i><i style="height:65%"></i><i style="height:61%"></i><i style="height:76%"></i><i style="height:70%"></i><i style="height:85%"></i><i style="height:96%"></i></div></div><div class="app-chart"><div class="chart-label">Vendas por canal</div><div class="donut-demo"></div></div></div></div></div></div><div class="demo-info"><span class="demo-badge">DEMONSTRAÇÃO</span><h2>Dashboard de gestão empresarial</h2><p>Indicadores, gráficos e relatórios para acompanhar vendas, financeiro, estoque e desempenho da empresa em um só lugar.</p><div class="tech">Angular&nbsp; · &nbsp;.NET&nbsp; · &nbsp;SQL Server</div><div class="info-actions"><a class="btn btn-primary" href="mailto:contato@fbsj-tecnologia.com.br?subject=Interesse%20em%20dashboard%20empresarial">Quero uma solução assim →</a></div></div></article>
+</section>
+
+<section class="demo-panel" id="panel-integracao" role="tabpanel" aria-labelledby="tab-integracao">
+<article class="demo-card"><div class="preview"><div class="app-window"><button class="prototype-theme-toggle" type="button" aria-label="Alternar tema do protótipo" title="Alternar tema"><span class="theme-icon">☀</span><span class="theme-label">Modo claro</span></button><button class="fullscreen-toggle" type="button" aria-label="Abrir demonstração em tela cheia" title="Tela cheia">⛶ <span>Tela cheia</span></button><aside class="app-side"><div class="app-logo">◉ FBSJ</div><div class="app-nav"><span class="active">Fluxos</span><span>Conectores</span><span>Filas</span><span>Logs</span><span>APIs</span><span>Chaves</span><span>Importação</span></div></aside><div class="app-content"><div class="app-top"><div><div class="app-title">Plataforma de integração</div><div class="app-sub">Sincronização entre sistemas · dados demonstrativos</div></div></div><div class="app-chart" style="min-height:190px"><div class="chart-label">Mapa de integrações</div><div class="integration-flow" style="display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;gap:10px;text-align:center;height:135px"><div style="display:grid;gap:10px"><span class="app-kpi">ERP</span><span class="app-kpi">CRM</span><span class="app-kpi">E-commerce</span></div><div style="background:linear-gradient(135deg,#007bff,#00d4ff);border-radius:12px;padding:18px 5px;font-weight:800;font-size:13px;box-shadow:0 0 25px #007bff66">API<br><small style="font-size:8px">REST · .NET</small></div><div style="display:grid;gap:10px"><span class="app-kpi">Portal</span><span class="app-kpi">Financeiro</span><span class="app-kpi">Estoque</span></div></div></div><div class="app-table"><div class="app-table-head"><span>Fluxo</span><span>Origem → Destino</span><span>Execução</span><span>Status</span></div><div class="app-table-row"><span>Pedidos</span><span>E-commerce → ERP</span><span>há 2 min</span><span class="ok">OK</span></div><div class="app-table-row"><span>Clientes</span><span>CRM → ERP</span><span>há 5 min</span><span class="ok">OK</span></div><div class="app-table-row"><span>Financeiro</span><span>ERP → Portal</span><span>há 8 min</span><span class="ok">OK</span></div></div></div></div></div><div class="demo-info"><span class="demo-badge">DEMONSTRAÇÃO</span><h2>Plataforma de integração de sistemas</h2><p>Hub de APIs que conecta ERP, CRM, e-commerce e plataformas internas, sincronizando pedidos, estoque e financeiro com rastreabilidade.</p><div class="tech">C#&nbsp; · &nbsp;APIs REST&nbsp; · &nbsp;Oracle&nbsp; · &nbsp;.NET</div><div class="info-actions"><a class="btn btn-primary" href="mailto:contato@fbsj-tecnologia.com.br?subject=Interesse%20em%20integra%C3%A7%C3%A3o%20de%20sistemas">Quero uma solução assim →</a></div></div></article>
+</section>
+
+<section class="demo-panel" id="panel-automacao" role="tabpanel" aria-labelledby="tab-automacao">
+<article class="demo-card"><div class="preview"><div class="app-window"><button class="prototype-theme-toggle" type="button" aria-label="Alternar tema do protótipo" title="Alternar tema"><span class="theme-icon">☀</span><span class="theme-label">Modo claro</span></button><button class="fullscreen-toggle" type="button" aria-label="Abrir demonstração em tela cheia" title="Tela cheia">⛶ <span>Tela cheia</span></button><aside class="app-side"><div class="app-logo">◉ FBSJ</div><div class="app-nav"><span class="active">Aprovações</span><span>Tarefas</span><span>Regras</span><span>Agendamentos</span><span>Histórico</span><span>Importação</span></div></aside><div class="app-content"><div class="app-top"><div><div class="app-title">Automação de processos</div><div class="app-sub">Fluxo de aprovação de compras · dados demonstrativos</div></div></div><div class="app-kpis"><div class="app-kpi"><small>Etapa 1</small><b>Solicitação</b><em class="ok">Concluída</em></div><div class="app-kpi"><small>Etapa 2</small><b>Validação</b><em class="ok">Concluída</em></div><div class="app-kpi"><small>Etapa 3</small><b>Aprovação</b><em class="wait">Em andamento</em></div><div class="app-kpi"><small>Etapa 4</small><b>Emissão</b><em>Automática</em></div></div><div class="app-table" style="margin-top:12px"><div class="app-table-head"><span>Solicitação</span><span>Responsável</span><span>Regra aplicada</span><span>Status</span></div><div class="app-table-row"><span>#1042</span><span>Compras</span><span>Valor acima do limite</span><span class="wait">Aguardando</span></div><div class="app-table-row"><span>#1041</span><span>Operações</span><span>Aprovação automática</span><span class="ok">Aprovado</span></div><div class="app-table-row"><span>#1040</span><span>TI</span><span>Fornecedor homologado</span><span class="ok">Aprovado</span></div><div class="app-table-row"><span>#1039</span><span>Financeiro</span><span>Checagem de orçamento</span><span class="ok">Processado</span></div></div></div></div></div><div class="demo-info"><span class="demo-badge">DEMONSTRAÇÃO</span><h2>Sistema de automação de processos</h2><p>Fluxos de aprovação, regras de negócio, notificações e tarefas automatizadas que substituem rotinas manuais e dão visibilidade a cada etapa.</p><div class="tech">.NET&nbsp; · &nbsp;JavaScript&nbsp; · &nbsp;SQL Server</div><div class="info-actions"><a class="btn btn-primary" href="mailto:contato@fbsj-tecnologia.com.br?subject=Interesse%20em%20automa%C3%A7%C3%A3o%20de%20processos">Quero uma solução assim →</a></div></div></article>
+</section>
+
+<section class="demo-panel" id="panel-operacional" role="tabpanel" aria-labelledby="tab-operacional">
+<article class="demo-card"><div class="preview"><div class="app-window"><button class="prototype-theme-toggle" type="button" aria-label="Alternar tema do protótipo" title="Alternar tema"><span class="theme-icon">☀</span><span class="theme-label">Modo claro</span></button><button class="fullscreen-toggle" type="button" aria-label="Abrir demonstração em tela cheia" title="Tela cheia">⛶ <span>Tela cheia</span></button><aside class="app-side"><div class="app-logo">◉ FBSJ</div><div class="app-nav"><span class="active">Ordens</span><span>Equipes</span><span>Agenda</span><span>Mapa</span><span>Indicadores</span><span>Importação</span></div></aside><div class="app-content"><div class="app-top"><div><div class="app-title">Gestão operacional</div><div class="app-sub">Ordens de serviço · dados demonstrativos</div></div></div><div class="app-kpis"><div class="app-kpi"><small>Abertas</small><b>36</b><em>Hoje</em></div><div class="app-kpi"><small>Em execução</small><b>14</b><em>Equipes ativas</em></div><div class="app-kpi"><small>Concluídas hoje</small><b>22</b><em class="ok">+ 8%</em></div><div class="app-kpi"><small>No prazo</small><b>96%</b><em class="ok">Meta atingida</em></div></div><div class="app-table"><div class="app-table-head"><span>Ordem</span><span>Descrição</span><span>Equipe</span><span>Status</span></div><div class="app-table-row"><span>OS-2208</span><span>Implantação de módulo</span><span>Equipe A</span><span class="ok">Em execução</span></div><div class="app-table-row"><span>OS-2207</span><span>Ajuste de integração</span><span>Equipe B</span><span class="ok">Concluída</span></div><div class="app-table-row"><span>OS-2206</span><span>Atualização cadastral</span><span>Equipe A</span><span class="ok">Em execução</span></div><div class="app-table-row"><span>OS-2205</span><span>Revisão de relatório</span><span>Equipe C</span><span class="wait">Aberta</span></div></div></div></div></div><div class="demo-info"><span class="demo-badge">DEMONSTRAÇÃO</span><h2>Interface de gestão operacional</h2><p>Controle de ordens, equipes, agenda e indicadores em uma interface clara e responsiva, com acompanhamento do andamento das atividades.</p><div class="tech">Angular&nbsp; · &nbsp;VB.NET&nbsp; · &nbsp;Oracle</div><div class="info-actions"><a class="btn btn-primary" href="mailto:contato@fbsj-tecnologia.com.br?subject=Interesse%20em%20gest%C3%A3o%20operacional">Quero uma solução assim →</a></div></div></article>
+</section>
+<p class="foot">FBSJ Tecnologia · Demonstrações conceituais para apresentação de soluções. Dados fictícios.</p>
+</div></main>
+<a class="float-whatsapp" href="https://wa.me/5561986183317?text=Ol%C3%A1%2C%20FBSJ!%20Gostaria%20de%20conhecer%20uma%20solu%C3%A7%C3%A3o." target="_blank" rel="noopener" aria-label="Fale com a FBSJ pelo WhatsApp">✆</a>
+<script>
+(()=>{
+const tabs=[...document.querySelectorAll('[data-tab]')];
+function activate(name){tabs.forEach(t=>{let on=t.dataset.tab===name;t.setAttribute('aria-selected',String(on));t.tabIndex=on?0:-1;document.getElementById('panel-'+t.dataset.tab).classList.toggle('active',on)})}
+tabs.forEach((t,i)=>{t.addEventListener('click',()=>activate(t.dataset.tab));t.addEventListener('keydown',e=>{if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();let n=(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length;tabs[n].focus();activate(tabs[n].dataset.tab)}})});
+const requestedDemo=new URLSearchParams(location.search).get('demo');
+if(requestedDemo&&tabs.some(t=>t.dataset.tab===requestedDemo))activate(requestedDemo);
+
+document.querySelectorAll('.app-window').forEach(app=>{
+ const toggle=app.querySelector('.prototype-theme-toggle');
+ if(!toggle)return;
+ const apply=light=>{
+  app.classList.toggle('prototype-theme-light',light);
+  app.classList.toggle('prototype-theme-dark',!light);
+  toggle.querySelector('.theme-icon').textContent=light?'☾':'☀';
+  toggle.querySelector('.theme-label').textContent=light?'Modo escuro':'Modo claro';
+  toggle.setAttribute('aria-label',light?'Alternar para modo escuro':'Alternar para modo claro');
+  toggle.title=light?'O protótipo está no modo claro — clique para voltar ao escuro':'O protótipo está no modo escuro — clique para usar o modo claro';
+ };
+ let light=false;
+ try{light=localStorage.getItem('fbsj-prototype-theme')==='light'}catch(e){}
+ apply(light);
+ toggle.addEventListener('click',()=>{light=!app.classList.contains('prototype-theme-light');apply(light);try{localStorage.setItem('fbsj-prototype-theme',light?'light':'dark')}catch(e){}});
+});
+
+})();
+</script>
+
+<script>
+/* Interações demonstrativas dos módulos internos: menus, pesquisa, inclusão e exportação. */
+(()=>{
+ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const demos={
+  'panel-contabil':{
+   'Clientes':{stats:[['Clientes ativos','128'],['Novos no mês','8'],['Pendências','4']],cols:['Empresa','Segmento','Contato','Situação'],rows:[['Alfa Consultoria','Serviços','contato@alfa.com','Ativo'],['Horizonte Comércio','Comércio','financeiro@horizonte.com','Ativo'],['Grupo Atlas','Indústria','adm@atlas.com','Pendente'],['Verde Vida Saúde','Saúde','contato@verdevida.com','Ativo']]},
+   'Financeiro':{stats:[['Receitas','R$ 48.750'],['Despesas','R$ 18.420'],['Saldo','R$ 30.330']],cols:['Lançamento','Categoria','Vencimento','Valor','Situação'],rows:[['Honorários Alfa','Receita','05/11/2026','R$ 8.500','Pago'],['Serviços Horizonte','Receita','08/11/2026','R$ 6.200','Pendente'],['Folha de pagamento','Despesa','10/11/2026','R$ 7.800','Pago'],['Infraestrutura','Despesa','12/11/2026','R$ 2.400','Pendente']]},
+   'Obrigações':{stats:[['No prazo','42'],['Em andamento','8'],['Atrasadas','2']],cols:['Obrigação','Cliente','Prazo','Responsável','Situação'],rows:[['DAS','Alfa Consultoria','20/11/2026','Equipe fiscal','Em andamento'],['DCTFWeb','Grupo Atlas','15/11/2026','Equipe fiscal','No prazo'],['Folha mensal','Horizonte Comércio','10/11/2026','Equipe pessoal','Aguardando']]},
+   'Relatórios':{stats:[['Relatórios','16'],['Agendados','4'],['Exportações','28']],cols:['Relatório','Período','Gerado em','Formato'],rows:[['Resumo financeiro','Out/2026','02/11/2026','PDF'],['Carteira de clientes','Out/2026','01/11/2026','XLSX'],['Obrigações fiscais','Nov/2026','01/11/2026','PDF']]},
+   'Importação':{stats:[['Última importação','Hoje'],['Registros lidos','248'],['Erros','0']],cols:['Arquivo','Tipo','Data','Resultado'],rows:[['clientes_outubro.xlsx','Clientes','02/11/2026','Concluído'],['financeiro_outubro.csv','Financeiro','01/11/2026','Concluído']]}
+  },
+  'panel-empresarial':{
+   'Vendas':{stats:[['Pedidos','1.284'],['Faturamento','R$ 529 mil'],['Ticket médio','R$ 412']],cols:['Pedido','Cliente','Data','Valor','Status'],rows:[['#4821','Alfa Comercial','02/11/2026','R$ 2.450','Faturado'],['#4820','Grupo Horizonte','02/11/2026','R$ 1.890','Em separação'],['#4819','Nova Era','01/11/2026','R$ 3.200','Faturado']]},
+   'Financeiro':{stats:[['A receber','R$ 82 mil'],['A pagar','R$ 31 mil'],['Inadimplência','2,4%']],cols:['Descrição','Tipo','Vencimento','Valor','Status'],rows:[['Venda #4821','Receber','05/11/2026','R$ 2.450','Aberto'],['Fornecedor XPTO','Pagar','06/11/2026','R$ 8.200','Agendado'],['Venda #4819','Receber','01/11/2026','R$ 3.200','Pago']]},
+   'Estoque':{stats:[['Produtos','864'],['Estoque baixo','12'],['Sem estoque','3']],cols:['Produto','Código','Disponível','Mínimo','Situação'],rows:[['Produto A','PR-001','120','20','Normal'],['Produto B','PR-002','8','15','Atenção'],['Produto C','PR-003','0','10','Esgotado']]},
+   'Relatórios':{stats:[['Relatórios','24'],['Agendados','3'],['Atualizados','Hoje']],cols:['Relatório','Período','Atualização','Formato'],rows:[['Vendas por canal','Out/2026','02/11/2026','PDF'],['Curva ABC','Out/2026','01/11/2026','XLSX'],['Posição de estoque','Hoje','02/11/2026','XLSX']]},
+   'Configurações':{stats:[['Usuários','12'],['Perfis','4'],['Integrações','3']],cols:['Configuração','Valor','Status'],rows:[['Notificações','Ativadas','Ativo'],['Integração ERP','Sincronização automática','Ativo'],['Backup','Diário às 02:00','Ativo']]}
+  },
+  'panel-integracao':{
+   'Conectores':{stats:[['Conectores','8'],['Ativos','7'],['Com alerta','1']],cols:['Conector','Sistema','Última sincronização','Status'],rows:[['ERP principal','ERP','há 2 min','Conectado'],['CRM comercial','CRM','há 5 min','Conectado'],['Loja virtual','E-commerce','há 12 min','Atenção']]},
+   'Filas':{stats:[['Na fila','14'],['Processadas hoje','1.248'],['Falhas','2']],cols:['Fila','Mensagens','Tempo médio','Status'],rows:[['Pedidos','8','1,2 s','Processando'],['Clientes','4','0,8 s','Aguardando'],['Estoque','2','1,5 s','Processando']]},
+   'Logs':{stats:[['Eventos hoje','1.842'],['Avisos','12'],['Erros','2']],cols:['Horário','Origem','Evento','Nível'],rows:[['23:12:08','ERP','Sincronização concluída','OK'],['23:08:41','CRM','Cliente atualizado','OK'],['22:58:10','E-commerce','Timeout de conexão','Alerta']]},
+   'APIs':{stats:[['APIs','6'],['Requisições hoje','24 mil'],['Disponibilidade','99,9%']],cols:['Endpoint','Método','Requisições','Status'],rows:[['/api/pedidos','GET','8.420','Online'],['/api/clientes','POST','5.120','Online'],['/api/estoque','GET','10.460','Online']]},
+   'Chaves':{stats:[['Chaves ativas','4'],['Expiram em 30 dias','1'],['Revogadas','2']],cols:['Identificação','Ambiente','Criada em','Situação'],rows:[['ERP Produção','Produção','10/08/2026','Ativa'],['CRM Integração','Homologação','12/09/2026','Ativa'],['Portal Parceiros','Produção','15/10/2026','Expira em breve']]}
+  },
+  'panel-automacao':{
+   'Tarefas':{stats:[['Abertas','18'],['Concluídas hoje','42'],['Automáticas','86%']],cols:['Tarefa','Responsável','Prazo','Prioridade','Status'],rows:[['Validar nota fiscal','Financeiro','Hoje','Alta','Em andamento'],['Aprovar solicitação','Gestor','Hoje','Média','Aguardando'],['Enviar notificação','Sistema','Automático','Baixa','Concluída']]},
+   'Regras':{stats:[['Regras ativas','18'],['Execuções hoje','284'],['Bloqueios','3']],cols:['Regra','Condição','Ação','Status'],rows:[['Aprovação de compra','Valor > R$ 5 mil','Solicitar gestor','Ativa'],['Fornecedor homologado','Cadastro válido','Aprovar automaticamente','Ativa'],['Orçamento','Saldo insuficiente','Bloquear solicitação','Ativa']]},
+   'Agendamentos':{stats:[['Agendados','12'],['Próxima execução','00:15'],['Concluídos','9']],cols:['Rotina','Frequência','Próxima execução','Status'],rows:[['Sincronizar cadastros','A cada hora','00:15','Ativo'],['Fechar movimento','Diária','23:59','Ativo'],['Gerar relatório','Semanal','Seg 07:00','Ativo']]},
+   'Histórico':{stats:[['Execuções','1.248'],['Sucesso','98,4%'],['Com falha','20']],cols:['Processo','Iniciado','Duração','Resultado'],rows:[['Aprovação de compras','23:10','2,4 s','Sucesso'],['Atualização cadastral','23:05','1,1 s','Sucesso'],['Integração fiscal','22:58','8,2 s','Falha']]}
+  },
+  'panel-operacional':{
+   'Equipes':{stats:[['Equipes ativas','8'],['Colaboradores','32'],['Em campo','14']],cols:['Equipe','Líder','Atividades','Situação'],rows:[['Equipe A','Marcos','6 ordens','Em campo'],['Equipe B','Patrícia','4 ordens','Em campo'],['Equipe C','Roberto','3 ordens','Disponível']]},
+   'Agenda':{stats:[['Agendamentos','24'],['Hoje','12'],['Atrasados','2']],cols:['Atividade','Equipe','Horário','Local','Status'],rows:[['Instalação','Equipe A','09:00','Brasília','Confirmado'],['Manutenção','Equipe B','11:30','Samambaia','Em execução'],['Vistoria','Equipe C','14:00','Taguatinga','Agendado']]},
+   'Mapa':{stats:[['Equipes no mapa','8'],['Em deslocamento','5'],['Paradas','3']],cols:['Equipe','Última posição','Atualização','Situação'],rows:[['Equipe A','Brasília - DF','há 1 min','Em rota'],['Equipe B','Samambaia - DF','há 3 min','Em atendimento'],['Equipe C','Taguatinga - DF','há 5 min','Disponível']]},
+   'Indicadores':{stats:[['Ordens concluídas','224'],['No prazo','96%'],['Tempo médio','2,4 h']],cols:['Indicador','Resultado','Meta','Desempenho'],rows:[['Conclusão no prazo','96%','90%','Acima da meta'],['Satisfação','94%','92%','Acima da meta'],['Tempo de atendimento','2,4 h','3 h','Acima da meta']]}
+  }
+ };
+ const defaultLabels={
+  'panel-contabil':'Painel','panel-empresarial':'Painel','panel-integracao':'Fluxos','panel-automacao':'Aprovações','panel-operacional':'Ordens'
+ };
+ const originals=new Map();
+ document.querySelectorAll('.demo-panel').forEach(panel=>{
+  const content=panel.querySelector('.app-content');if(!content)return;
+  originals.set(panel.id,content.innerHTML);
+  panel.querySelectorAll('.app-nav span').forEach((item,i)=>{item.setAttribute('role','button');item.tabIndex=0;item.setAttribute('aria-label','Abrir '+item.textContent.trim())});
+ });
+ const importedRecords=new Map();
+ const importTargets={"panel-contabil":["Clientes","Financeiro","Obrigações"],"panel-empresarial":["Vendas","Financeiro","Estoque","Configurações"],"panel-integracao":["Conectores","APIs","Chaves"],"panel-automacao":["Tarefas","Regras","Agendamentos"],"panel-operacional":["Equipes","Agenda"]};
+ function importKey(panelId,label){return panelId+'::'+label}
+ function rowMenu(){
+  return `<td class="row-actions"><button class="row-menu-toggle" type="button" aria-label="Abrir opções do cadastro" aria-expanded="false" data-menu-toggle>⋮</button><div class="row-action-menu" hidden><button type="button" data-record-action="details">Detalhar</button><button type="button" data-record-action="edit">Editar</button><button type="button" class="danger" data-record-action="delete">Excluir</button></div></td>`;
+ }
+ function makeTable(cols,rows,panelId,label){
+  const extra=importedRecords.get(importKey(panelId,label))||[];
+  const allRows=[...rows,...extra];
+  return `<div class="workspace-grid-container"><div class="workspace-table-wrap"><table class="workspace-table"><thead><tr>${cols.map(c=>`<th>${esc(c)}</th>`).join('')}<th>Ações</th></tr></thead><tbody>${allRows.map(r=>`<tr>${r.map(v=>`<td>${esc(v)}</td>`).join('')}${rowMenu()}</tr>`).join('')}</tbody></table></div><div class="workspace-pagination" data-grid-pagination><label>Exibir <select class="workspace-page-size" aria-label="Quantidade de registros por página"><option value="10" selected>10</option><option value="20">20</option><option value="30">30</option></select> por página</label><span class="workspace-page-info" aria-live="polite"></span><div class="workspace-page-actions"><button type="button" data-page-prev disabled>Anterior</button><button type="button" data-page-next disabled>Próxima</button></div></div></div>`;
+ }
+ function updateGridPagination(screen,reset=false){
+  const container=screen?.querySelector('.workspace-grid-container');if(!container)return;
+  const table=container.querySelector('.workspace-table'),body=table?.querySelector('tbody'),pager=container.querySelector('[data-grid-pagination]');
+  if(!body||!pager)return;
+  const sizeSelect=pager.querySelector('.workspace-page-size'),size=Number(sizeSelect.value)||10;
+  let page=Number(pager.dataset.page||1);if(reset)page=1;
+  const query=(screen.querySelector('.workspace-search')?.value||'').trim().toLocaleLowerCase('pt-BR');
+  const all=[...body.rows],filtered=all.filter(row=>row.textContent.toLocaleLowerCase('pt-BR').includes(query));
+  const pages=Math.max(1,Math.ceil(filtered.length/size));page=Math.min(Math.max(1,page),pages);pager.dataset.page=String(page);
+  const start=(page-1)*size,end=start+size;
+  all.forEach(row=>{row.hidden=true});
+  filtered.slice(start,end).forEach(row=>{row.hidden=false});
+  const info=pager.querySelector('.workspace-page-info');
+  info.textContent=filtered.length?(`Exibindo ${start+1}–${Math.min(end,filtered.length)} de ${filtered.length} registro(s)`):'Nenhum registro encontrado';
+  pager.querySelector('[data-page-prev]').disabled=page<=1;
+  pager.querySelector('[data-page-next]').disabled=page>=pages;
+  pager.hidden=all.length===0;
+ }
+ function renderImportModule(panel){
+  const opts=importTargets[panel.id]||[];
+  const content=panel.querySelector('.app-content');
+  content.innerHTML=`<div class="app-top"><div><div class="app-title">Importação de cadastros</div><div class="app-sub">Selecione o cadastro de destino e envie seu arquivo</div></div></div>
+  <div class="workspace-screen import-center"><div class="workspace-import-card">
+   <div class="workspace-import-heading"><b>Importar arquivo</b><span>Excel, CSV ou texto</span></div>
+   <label class="workspace-import-label" for="moduleImportTarget">Cadastro de destino</label>
+   <select id="moduleImportTarget" class="workspace-import-select">${opts.map(name=>`<option value="${esc(name)}">${esc(name)}</option>`).join('')}</select>
+   <div class="workspace-import-drop"><div class="workspace-import-symbol">⇧</div><b>Selecione o arquivo para importar</b><span>Formatos aceitos: XLSX, XLS, CSV e TXT · até 10 MB</span>
+    <input class="workspace-import-input" id="moduleImportFile" type="file" accept=".xlsx,.xls,.csv,.txt,text/csv,text/plain,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" hidden>
+    <button type="button" class="workspace-action primary" data-import-trigger>Selecionar arquivo</button>
+   </div>
+   <div class="workspace-feedback" aria-live="polite">Os registros serão adicionados ao cadastro selecionado, sem substituir os dados existentes.</div>
+   <p class="workspace-import-note">A primeira linha do arquivo deve conter os nomes das colunas. Os títulos precisam corresponder aos campos do cadastro escolhido.</p>
+  </div></div>`;
+ }
+ function openModule(panel,label){
+  const content=panel.querySelector('.app-content'),data=(demos[panel.id]||{})[label];
+  if(label==='Importação'){renderImportModule(panel);return}
+  if(label===defaultLabels[panel.id]){content.innerHTML=originals.get(panel.id);wireUpload(panel);return}
+  const config=data||{stats:[['Registros','24'],['Atualizados','Hoje'],['Situação','Ativa']],cols:['Nome','Descrição','Atualização','Status'],rows:[[label+' de exemplo','Registro demonstrativo','Hoje','Ativo'],['Item de demonstração','Informação ilustrativa','Ontem','Ativo']]};
+  const title=panel.querySelector('.app-title')?.textContent||'Área de gestão';
+  content.innerHTML=`<div class="app-top"><div><div class="app-title">${esc(label)}</div><div class="app-sub">${esc(title)} · dados demonstrativos</div></div></div><div class="workspace-screen"><div class="workspace-grid">${config.stats.map(s=>`<div class="workspace-stat"><small>${esc(s[0])}</small><b>${esc(s[1])}</b></div>`).join('')}</div><div class="workspace-toolbar"><input class="workspace-search" type="search" placeholder="Pesquisar em ${esc(label.toLowerCase())}..." aria-label="Pesquisar ${esc(label)}"><button class="workspace-action primary" data-new>＋ Novo cadastro</button><div class="workspace-export"><button class="workspace-action" type="button" data-export-toggle aria-expanded="false">Exportar ▾</button><div class="workspace-export-menu" data-export-menu hidden><button type="button" data-export-format="xlsx">Excel (.xlsx)</button><button type="button" data-export-format="csv">CSV (.csv)</button><button type="button" data-export-format="pdf">PDF (.pdf)</button></div></div></div><div class="workspace-modal" data-workspace-modal hidden aria-hidden="true"></div><div class="workspace-feedback" aria-live="polite">Exibindo dados fictícios para demonstração.</div><div data-table>${makeTable(config.cols,config.rows,panel.id,label)}</div></div>`;
+  updateGridPagination(content.querySelector('.workspace-screen'));
+ }
+ function normalizeImportHeader(value){
+  return String(value??'').trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR').replace(/[^a-z0-9]/g,'');
+ }
+ function detectTextDelimiter(text){
+  const first=(text.replace(/^\uFEFF/,'').split(/\r?\n/).find(line=>line.trim())||'');
+  const candidates=['\t',';',','];
+  return candidates.map(d=>({d,n:first.split(d).length-1})).sort((x,y)=>y.n-x.n)[0]?.d||';';
+ }
+ function parseDelimitedText(text,delimiter){
+  const rows=[];let row=[],cell='',quoted=false;
+  for(let i=0;i<text.length;i++){
+   const ch=text[i];
+   if(ch==='"'&&quoted&&text[i+1]==='"'){cell+='"';i++;continue}
+   if(ch==='"'){quoted=!quoted;continue}
+   if(ch===delimiter&&!quoted){row.push(cell.trim());cell='';continue}
+   if((ch==='\n'||ch==='\r')&&!quoted){if(ch==='\r'&&text[i+1]==='\n')i++;row.push(cell.trim());if(row.some(v=>v!==''))rows.push(row);row=[];cell='';continue}
+   cell+=ch;
+  }
+  row.push(cell.trim());if(row.some(v=>v!==''))rows.push(row);
+  return rows;
+ }
+ function mapImportedRows(panelId,label,headers,records){
+  const config=(demos[panelId]||{})[label];
+  if(!config)throw new Error('Cadastro de destino não encontrado.');
+  const expected=config.cols.map(normalizeImportHeader),source=headers.map(normalizeImportHeader);
+  const mapping=expected.map(name=>source.findIndex(h=>h===name));
+  const matched=mapping.filter(i=>i>=0).length;
+  if(!matched)throw new Error('Os títulos das colunas do arquivo não correspondem ao cadastro selecionado ('+label+').');
+  const rows=records.map(record=>mapping.map(index=>index>=0?String(record[index]??'').trim():'' )).filter(row=>row.some(v=>v!==''));
+  if(!rows.length)throw new Error('Nenhum registro válido foi encontrado no arquivo.');
+  const key=importKey(panelId,label),current=importedRecords.get(key)||[];
+  importedRecords.set(key,[...current,...rows]);
+  return {imported:rows.length,matched,total:expected.length};
+ }
+ async function readImportFile(file){
+  if(file.size>10*1024*1024)throw new Error('O arquivo ultrapassa o limite de 10 MB.');
+  const ext=file.name.split('.').pop().toLowerCase();let matrix=[];
+  if(['xlsx','xls'].includes(ext)){
+   if(!window.XLSX)throw new Error('Leitor Excel indisponível. Verifique sua conexão.');
+   const book=XLSX.read(await file.arrayBuffer(),{type:'array',cellDates:false});
+   matrix=XLSX.utils.sheet_to_json(book.Sheets[book.SheetNames[0]],{header:1,defval:'',raw:false}).filter(row=>row.some(v=>String(v??'').trim()!==''));
+  }else if(['csv','txt'].includes(ext)){
+   const text=await file.text();matrix=parseDelimitedText(text,detectTextDelimiter(text));
+  }else throw new Error('Formato não suportado. Selecione XLSX, XLS, CSV ou TXT.');
+  if(matrix.length<2)throw new Error('O arquivo precisa ter cabeçalho e pelo menos um registro.');
+  const headers=matrix[0].map(v=>String(v??'').trim());
+  if(!headers.some(Boolean))throw new Error('Não foi possível identificar o cabeçalho.');
+  return {headers,records:matrix.slice(1)};
+ }
+ function exportGridData(screen){
+  const table=screen.querySelector('.workspace-table');
+  const headers=[...table.querySelectorAll('thead th')].slice(0,-1).map(th=>th.textContent.trim());
+  const rows=[...table.querySelectorAll('tbody tr')].map(tr=>[...tr.querySelectorAll('td')].slice(0,-1).map(td=>td.textContent.trim()));
+  return {headers,rows,logo:document.querySelector('.brand-mark img')?.src||document.querySelector('.brand img')?.src||'',date:new Date().toLocaleDateString('pt-BR')};
+ }
+ function downloadBlob(blob,name){
+  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+ }
+ function loadExportLibrary(src,globalName){
+  if(window[globalName])return Promise.resolve(window[globalName]);
+  return new Promise((resolve,reject)=>{
+   const existing=[...document.scripts].find(x=>x.src===src);
+   if(existing){existing.addEventListener('load',()=>resolve(window[globalName]),{once:true});existing.addEventListener('error',reject,{once:true});return}
+   const script=document.createElement('script');script.src=src;script.onload=()=>window[globalName]?resolve(window[globalName]):reject(new Error('Biblioteca não carregada'));script.onerror=()=>reject(new Error('Falha ao carregar biblioteca de exportação'));document.head.appendChild(script);
+  });
+ }
+ async function exportGrid(screen,format){
+  const {headers,rows,logo,date}=exportGridData(screen);
+  const safe=(value)=>String(value??'').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'').trim();
+  const filename='FBSJ_'+(screen.closest('.workspace-screen')?.querySelector('.app-title')?.textContent.trim()||'Relatorio').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z0-9_-]+/g,'_');
+  if(format==='csv'){
+   const quote=v=>'"'+safe(v).replace(/"/g,'""')+'"';
+   const csvRows=[
+    ['FBSJ Tecnologia'],
+    ['Relatório demonstrativo',date],
+    [],
+    headers,
+    ...rows
+   ];
+   const csv=csvRows.map(row=>row.map(quote).join(';')).join('\r\n');
+   downloadBlob(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8;'}),filename+'.csv');
+   return 'CSV exportado com identificação FBSJ no cabeçalho e todas as colunas da grid. O formato CSV não suporta imagem de logo.';
+  }
+  if(format==='xlsx'){
+   const ExcelJS=await loadExportLibrary('https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js','ExcelJS');
+   const workbook=new ExcelJS.Workbook();workbook.creator='FBSJ Tecnologia';workbook.created=new Date();
+   const sheet=workbook.addWorksheet('Relatório',{views:[{state:'frozen',ySplit:5}]});
+   sheet.properties.defaultRowHeight=20;
+   sheet.columns=headers.map((h,i)=>({header:h,key:'c'+i,width:Math.max(18,Math.min(34,h.length+8))}));
+   sheet.mergeCells(1,3,1,Math.max(3,headers.length));sheet.getCell('C1').value='FBSJ Tecnologia';sheet.getCell('C1').font={bold:true,size:18,color:{argb:'FF087BDF'}};
+   sheet.mergeCells(2,1,2,Math.max(3,headers.length));sheet.getCell('A2').value='Relatório demonstrativo · '+date;sheet.getCell('A2').font={size:10,color:{argb:'FF526783'}};
+   if(logo.startsWith('data:image/')){const imageId=workbook.addImage({base64:logo.split(',')[1],extension:logo.includes('image/jpeg')?'jpeg':'png'});sheet.addImage(imageId,{tl:{col:0,row:0},ext:{width:64,height:64}});sheet.getRow(1).height=52;sheet.getRow(2).height=20;}
+   const headerRow=sheet.getRow(5);headers.forEach((h,i)=>{const c=headerRow.getCell(i+1);c.value=safe(h);c.font={bold:true,color:{argb:'FFFFFFFF'}};c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF123967'}};c.alignment={vertical:'middle'};});headerRow.height=24;
+   rows.forEach(row=>{const cells=sheet.addRow(row.map(safe));cells.eachCell(c=>{c.alignment={vertical:'middle',wrapText:true};c.border={bottom:{style:'thin',color:{argb:'FFD9E2EF'}}};});});
+   sheet.autoFilter={from:{row:5,column:1},to:{row:5+rows.length,column:headers.length}};
+   const buffer=await workbook.xlsx.writeBuffer();downloadBlob(new Blob([buffer],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),filename+'.xlsx');
+   return 'Arquivo Excel exportado com a logo FBSJ no cabeçalho.';
+  }
+  if(format==='pdf'){
+   const {jsPDF}=await loadExportLibrary('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js','jspdf');
+   await new Promise((resolve,reject)=>{const plugin=document.createElement('script');plugin.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.4/jspdf.plugin.autotable.min.js';plugin.onload=resolve;plugin.onerror=()=>reject(new Error('Não foi possível carregar o formatador PDF'));document.head.appendChild(plugin);});
+   const doc=new jsPDF({orientation:headers.length>5?'landscape':'portrait',unit:'mm',format:'a4'});
+   if(logo.startsWith('data:image/'))doc.addImage(logo,'PNG',14,10,18,18);
+   doc.setFont('helvetica','bold');doc.setFontSize(16);doc.setTextColor(8,75,140);doc.text('FBSJ Tecnologia',38,18);
+   doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(80,98,120);doc.text('Relatório demonstrativo · '+date,38,24);
+   doc.autoTable({startY:34,head:[headers.map(safe)],body:rows.map(row=>row.map(safe)),theme:'grid',styles:{font:'helvetica',fontSize:8,cellPadding:3,overflow:'linebreak'},headStyles:{fillColor:[18,57,103],textColor:255},alternateRowStyles:{fillColor:[239,245,252]},margin:{left:14,right:14}});
+   doc.save(filename+'.pdf');return 'PDF exportado com a logo FBSJ no cabeçalho.';
+  }
+  throw new Error('Formato de exportação inválido.');
+ }
+ function closeRecordModal(screen){
+  const modal=screen?.querySelector('[data-workspace-modal]');if(!modal)return;
+  modal.hidden=true;modal.setAttribute('aria-hidden','true');modal.innerHTML='';modal._editingRow=null;
+ }
+ function showRecordModal(screen,title,content,editingRow=null){
+  let modal=screen.querySelector('[data-workspace-modal]');
+  if(!modal){
+   modal=document.createElement('div');
+   modal.className='workspace-modal';
+   modal.setAttribute('data-workspace-modal','');
+   modal.hidden=true;
+   modal.setAttribute('aria-hidden','true');
+   screen.appendChild(modal);
+  }
+  modal._editingRow=editingRow;
+  modal.innerHTML=`<div class="workspace-modal-backdrop" data-modal-backdrop></div><section class="workspace-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="workspace-modal-title"><header class="workspace-modal-header"><h3 id="workspace-modal-title">${esc(title)}</h3><button type="button" class="workspace-modal-close" data-modal-close aria-label="Fechar">×</button></header><div class="workspace-modal-content">${content}</div></section>`;
+  modal.hidden=false;modal.setAttribute('aria-hidden','false');
+  const first=modal.querySelector('input,button');if(first)first.focus();
+ }
+ function editorContent(screen,values=[]){
+  const headers=[...screen.querySelectorAll('.workspace-table thead th')].slice(0,-1);
+  return `<form class="workspace-modal-form">${headers.map((header,i)=>{
+   const label=header.textContent.trim(),value=values[i]||'';
+   if(/^(situação|situacao|status)$/i.test(label)){
+    const active=value.toLowerCase()!=='inativo';
+    return `<fieldset class="workspace-status-field"><legend>${esc(label)}</legend><div class="workspace-status-options"><label><input type="radio" name="field-${i}" value="Ativo" ${active?'checked':''}> <span>Ativo</span></label><label><input type="radio" name="field-${i}" value="Inativo" ${!active?'checked':''}> <span>Inativo</span></label></div></fieldset>`;
+   }
+   return `<label>${esc(label)}<input name="field-${i}" ${i===0?'required':''} value="${esc(value)}" placeholder="${esc(label)}"></label>`;
+  }).join('')}<div class="workspace-modal-actions"><button type="button" class="workspace-action" data-modal-close>Cancelar</button><button type="button" class="workspace-action primary" data-modal-save>Salvar</button></div></form>`;
+ }
+ document.addEventListener('click',e=>{
+  const nav=e.target.closest('.app-nav span');
+  if(nav){const panel=nav.closest('.demo-panel');panel.querySelectorAll('.app-nav span').forEach(x=>x.classList.toggle('active',x===nav));openModule(panel,nav.textContent.trim());return}
+  const importTrigger=e.target.closest('[data-import-trigger]');
+  if(importTrigger){importTrigger.closest('.workspace-screen').querySelector('.workspace-import-input').click();return}
+  const exportToggle=e.target.closest('[data-export-toggle]');
+  if(exportToggle){
+   const menu=exportToggle.parentElement.querySelector('[data-export-menu]'),open=menu.hidden;
+   document.querySelectorAll('[data-export-menu]').forEach(m=>m.hidden=true);
+   document.querySelectorAll('[data-export-toggle]').forEach(b=>b.setAttribute('aria-expanded','false'));
+   menu.hidden=!open;exportToggle.setAttribute('aria-expanded',String(open));return;
+  }
+  const exportOption=e.target.closest('[data-export-format]');
+  if(exportOption){
+   const screen=exportOption.closest('.workspace-screen'),format=exportOption.dataset.exportFormat,feedback=screen.querySelector('.workspace-feedback');
+   exportOption.closest('[data-export-menu]').hidden=true;
+   exportOption.closest('.workspace-export').querySelector('[data-export-toggle]').setAttribute('aria-expanded','false');
+   feedback.textContent='Preparando arquivo...';
+   exportGrid(screen,format).then(message=>{feedback.textContent='✓ '+message}).catch(error=>{feedback.textContent='Não foi possível exportar: '+error.message});
+   return;
+  }
+  const menuToggle=e.target.closest('[data-menu-toggle]');
+  if(menuToggle){
+   const cell=menuToggle.closest('.row-actions'),menu=cell.querySelector('.row-action-menu'),willOpen=menu.hidden;
+   document.querySelectorAll('.row-action-menu').forEach(m=>m.hidden=true);
+   document.querySelectorAll('[data-menu-toggle]').forEach(b=>b.setAttribute('aria-expanded','false'));
+   menu.hidden=!willOpen;menuToggle.setAttribute('aria-expanded',String(willOpen));return;
+  }
+  const modalClose=e.target.closest('[data-modal-close],[data-modal-backdrop]');
+  if(modalClose){closeRecordModal(modalClose.closest('[data-workspace-modal]')?.closest('.workspace-screen'));return}
+  const modalEdit=e.target.closest('[data-modal-edit]');
+  if(modalEdit){
+   const screen=modalEdit.closest('.workspace-screen'),modal=screen.querySelector('[data-workspace-modal]'),row=modal._editingRow;
+   const values=row?[...row.querySelectorAll('td')].slice(0,-1).map(td=>td.textContent.trim()):[];
+   showRecordModal(screen,'Editar cadastro',editorContent(screen,values),row);return;
+  }
+  const modalSave=e.target.closest('[data-modal-save]');
+  if(modalSave){
+   const screen=modalSave.closest('.workspace-screen'),modal=screen.querySelector('[data-workspace-modal]'),form=modal.querySelector('.workspace-modal-form');
+   const headers=[...screen.querySelectorAll('.workspace-table thead th')].slice(0,-1);
+   const values=headers.map((_,i)=>{
+    const control=form.querySelectorAll(`[name="field-${i}"]`);
+    if(control.length>1&&control[0].type==='radio')return form.querySelector(`[name="field-${i}"]:checked`)?.value||'Ativo';
+    return control[0]?.value.trim()||'';
+   });
+   if(!values[0]){form.querySelector('input[required]')?.focus();return}
+   const table=screen.querySelector('.workspace-table tbody'),row=modal._editingRow;
+   if(row){
+    const cells=row.querySelectorAll('td');values.forEach((value,i)=>{if(cells[i])cells[i].textContent=value||'—'});
+    screen.querySelector('.workspace-feedback').textContent='✓ Cadastro atualizado nesta sessão.';
+   }else{
+    const tr=document.createElement('tr');
+    tr.innerHTML=values.map(value=>'<td>'+esc(value||'—')+'</td>').join('')+rowMenu();table.prepend(tr);
+    screen.querySelector('.workspace-feedback').textContent='✓ Cadastro demonstrativo adicionado nesta sessão.';
+    updateGridPagination(screen,true);
+   }
+   closeRecordModal(screen);return;
+  }
+  const action=e.target.closest('[data-new],[data-export],[data-record-action]');
+  if(!action)return;
+  const screen=action.closest('.workspace-screen');if(!screen)return;
+  const feedback=screen.querySelector('.workspace-feedback');
+  if(action.hasAttribute('data-new')){
+   showRecordModal(screen,'Novo cadastro',editorContent(screen));return;
+  }
+
+  if(action.hasAttribute('data-record-action')){
+   const row=action.closest('tr'),kind=action.dataset.recordAction;
+   action.closest('.row-action-menu').hidden=true;
+   const toggle=row.querySelector('[data-menu-toggle]');if(toggle)toggle.setAttribute('aria-expanded','false');
+   if(kind==='details'){
+    const headers=[...screen.querySelectorAll('.workspace-table thead th')].slice(0,-1),values=[...row.querySelectorAll('td')].slice(0,-1);
+    const details=headers.map((h,i)=>`<div class="workspace-detail-item"><span>${esc(h.textContent)}</span><strong>${esc(values[i]?.textContent.trim()||'—')}</strong></div>`).join('');
+    showRecordModal(screen,'Detalhes do cadastro',`<div class="workspace-detail-list">${details}</div><div class="workspace-modal-actions"><button type="button" class="workspace-action" data-modal-close>Fechar</button><button type="button" class="workspace-action primary" data-modal-edit>Editar cadastro</button></div>`,row);return;
+   }
+   if(kind==='edit'){
+    const values=[...row.querySelectorAll('td')].slice(0,-1).map(td=>td.textContent.trim());
+    showRecordModal(screen,'Editar cadastro',editorContent(screen,values),row);return;
+   }
+   if(kind==='delete'){
+    row.remove();updateGridPagination(screen);feedback.textContent='Cadastro excluído desta demonstração.';return;
+   }
+  }
+ });
+ document.addEventListener('dblclick',e=>{
+  const row=e.target.closest('.workspace-table tbody tr');
+  if(!row||e.target.closest('.row-actions'))return;
+  const screen=row.closest('.workspace-screen');
+  if(!screen)return;
+  const headers=[...screen.querySelectorAll('.workspace-table thead th')].slice(0,-1);
+  const values=[...row.querySelectorAll('td')].slice(0,-1);
+  const details=headers.map((header,i)=>`<div class="workspace-detail-item"><span>${esc(header.textContent.trim())}</span><strong>${esc(values[i]?.textContent.trim()||'—')}</strong></div>`).join('');
+  showRecordModal(screen,'Detalhes do cadastro',`<div class="workspace-detail-list">${details}</div><div class="workspace-modal-actions"><button type="button" class="workspace-action" data-modal-close>Fechar</button><button type="button" class="workspace-action primary" data-modal-edit>Editar cadastro</button></div>`,row);
+ });
+ document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){
+   const modal=document.querySelector('[data-workspace-modal]:not([hidden])');
+   if(modal)closeRecordModal(modal.closest('.workspace-screen'));
+  }
+ });
+ document.addEventListener('change',async e=>{
+  if(!e.target.matches('#moduleImportFile'))return;
+  const input=e.target,file=input.files&&input.files[0],panel=input.closest('.demo-panel');
+  if(!file||!panel)return;
+  const screen=input.closest('.workspace-screen'),feedback=screen.querySelector('.workspace-feedback');
+  const target=screen.querySelector('#moduleImportTarget').value;
+  feedback.textContent='Lendo arquivo e validando colunas para '+target+'...';
+  try{
+   const parsed=await readImportFile(file);
+   const result=mapImportedRows(panel.id,target,parsed.headers,parsed.records);
+   feedback.textContent='✓ '+result.imported+' registro(s) importado(s) para '+target+'. Acesse essa aba para visualizar os dados.';
+   showRecordModal(screen,'Importação concluída',`<div class="workspace-import-success"><div class="workspace-import-success-icon" aria-hidden="true">✓</div><h4>Arquivo importado com sucesso!</h4><p><strong>${result.imported}</strong> registro(s) foram adicionados ao cadastro <strong>${esc(target)}</strong>.</p><p class="workspace-import-success-file">Arquivo: ${esc(file.name)}</p><div class="workspace-modal-actions"><button type="button" class="workspace-action primary" data-modal-close>Concluir</button></div></div>`);
+  }catch(error){feedback.textContent='Não foi possível importar: '+error.message}
+  input.value='';
+ });
+ document.addEventListener('input',e=>{
+  if(!e.target.matches('.workspace-search'))return;
+  updateGridPagination(e.target.closest('.workspace-screen'),true);
+ });
+ document.addEventListener('change',e=>{
+  if(!e.target.matches('.workspace-page-size'))return;
+  updateGridPagination(e.target.closest('.workspace-screen'),true);
+ });
+ document.addEventListener('click',e=>{
+  const button=e.target.closest('[data-page-prev],[data-page-next]');if(!button)return;
+  const pager=button.closest('[data-grid-pagination]');if(!pager)return;
+  pager.dataset.page=String(Math.max(1,Number(pager.dataset.page||1)+(button.hasAttribute('data-page-next')?1:-1)));
+  updateGridPagination(button.closest('.workspace-screen'));
+ });
+ document.addEventListener('keydown',e=>{
+  if(e.target.matches('.app-nav span')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.target.click()}
+ });
+})();
+</script>
+
+
+
+<script>
+/* Expansão integrada ao cabeçalho do site. O controle de tema acompanha a demonstração ativa. */
+(()=>{
+ const buttons=[...document.querySelectorAll('.fullscreen-toggle')];
+ const headerRight=document.querySelector('.site-header .header-right');
+ const backLink=headerRight?.querySelector('.back-to-site');
+ const expandIcon='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M10 10 3 3m0 0h6M3 3v6M14 10l7-7m0 0h-6m6 0v6M10 14l-7 7m0 0h6m-6 0v-6m11-1 7 7m0 0h-6m6 0v-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+ const collapseIcon='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 3 10 10m0 0V4m-6 6h6M21 3l-7 7m0 0V4m0 6h6M3 21l7-7m0 0v6m-6-6h6m11 7-7-7m0 0v6m0-6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+ let active=null,oldOverflow='';
+ const originalBackLabel=backLink?.innerHTML||'← <span>Voltar ao site</span>';
+ const originalBackAria=backLink?.getAttribute('aria-label')||'Voltar ao site principal';
+ const setBackMode=expanded=>{
+  headerRight?.classList.toggle("is-expanded",expanded);
+  if(!backLink)return;
+  if(expanded){
+   backLink.innerHTML='← <span>Voltar à demonstração</span>';
+   backLink.setAttribute('href','#demonstracoes');
+   backLink.setAttribute('aria-label','Sair da tela ampliada e voltar à demonstração');
+   backLink.title='Fechar a visualização ampliada e retornar à página de demonstrações';
+  }else{
+   backLink.innerHTML=originalBackLabel;
+   backLink.setAttribute('href','/');
+   backLink.setAttribute('aria-label',originalBackAria);
+   backLink.removeAttribute('title');
+  }
+ };
+ const setLabel=(button,on)=>{
+  button.innerHTML=(on?collapseIcon:expandIcon)+'<span>'+(on?'Reduzir':'Expandir')+'</span>';
+  button.setAttribute('aria-label',on?'Reduzir demonstração':'Expandir demonstração no navegador');
+  button.title=on?'Voltar ao tamanho normal':'Ampliar dentro da página';
+  button.setAttribute('aria-expanded',String(on));
+ };
+ const restoreThemeButton=()=>{
+  if(!active?.themeButton)return;
+  const {themeButton,themePlaceholder}=active;
+  themeButton.classList.remove('in-site-header');
+  if(themePlaceholder?.parentNode)themePlaceholder.parentNode.insertBefore(themeButton,themePlaceholder);
+  themePlaceholder?.remove();
+ };
+ const close=()=>{
+  if(!active)return;
+  const buttonToFocus=active.button;
+  restoreThemeButton();
+  active.preview.classList.remove('preview-expanded');
+  active.windowEl.classList.remove('demo-expanded');
+  document.body.style.overflow=oldOverflow;
+  setLabel(active.button,false);
+  setBackMode(false);
+  active=null;
+  if(buttonToFocus?.isConnected)buttonToFocus.focus({preventScroll:true});
+ };
+ backLink?.addEventListener('click',e=>{
+  if(!active)return;
+  e.preventDefault();
+  close();
+ });
+ buttons.forEach(button=>{
+  setLabel(button,false);
+  button.addEventListener('click',()=>{
+   if(active){if(active.button===button){close();return;}close();}
+   const windowEl=button.closest('.app-window'),preview=windowEl?.closest('.preview');
+   const themeButton=windowEl?.querySelector('.prototype-theme-toggle');
+   if(!windowEl||!preview)return;
+   oldOverflow=document.body.style.overflow;
+   document.body.style.overflow='hidden';
+   if(themeButton&&headerRight){
+    const themePlaceholder=document.createComment('posição original do botão de tema');
+    themeButton.parentNode.insertBefore(themePlaceholder,themeButton);
+    themeButton.classList.add('in-site-header');
+    headerRight.insertBefore(themeButton,backLink||null);
+    active={preview,windowEl,button,themeButton,themePlaceholder};
+   }else active={preview,windowEl,button};
+   preview.classList.add('preview-expanded');windowEl.classList.add('demo-expanded');
+   setBackMode(true);
+   setLabel(button,true);
+  });
+ });
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
+})();
+</script>
+<footer class="exp-footer"><div class="container"><b>FBSJ Tecnologia</b><span>Conheça nossas soluções e demonstrações de software empresarial.</span><a href="/fbsj-tecnologia-hml/">Página inicial</a><a href="/fbsj-tecnologia-hml/solucoes/">Soluções</a><a href="/fbsj-tecnologia-hml/diagnostico/">Diagnóstico gratuito</a><a href="/fbsj-tecnologia-hml/politica-de-privacidade.html">Política de Privacidade</a><a href="mailto:contato@fbsj-tecnologia.com.br">Contato</a><small>FBSJ Tecnologia e Desenvolvimento LTDA - EPP · CNPJ 57.205.420/0001-21</small></div></footer>
+<script src="/fbsj-tecnologia-hml/assets/js/main.js" defer></script>
+</body>
+</html>
