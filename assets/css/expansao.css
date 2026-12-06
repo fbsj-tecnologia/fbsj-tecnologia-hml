@@ -100,3 +100,14 @@
 @media(max-width:800px){.fbsj-start__grid{grid-template-columns:1fr 1fr}.fbsj-start__card:last-child{grid-column:1/-1}}
 @media(max-width:640px){.fbsj-start__grid{grid-template-columns:1fr}.fbsj-start__card,.fbsj-start__card:last-child{grid-column:auto;min-height:0}.fbsj-start__foot{align-items:flex-start;flex-direction:column}.fbsj-start__foot .btn{width:100%;justify-content:center}}
 @media(prefers-reduced-motion:reduce){.fbsj-start__card{transition:none}}
+
+
+/* Conteúdo comercial das páginas de serviço — HML */
+.exp-offer{background:linear-gradient(180deg,#f7faff 0%,#edf4fc 100%)}
+.exp-offer .exp-heading{max-width:790px}
+.exp-offer .exp-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+.exp-offer .exp-card{height:100%}
+.exp-offer-note{display:flex;align-items:center;justify-content:space-between;gap:22px;margin-top:24px;padding:22px 25px;border-radius:14px;background:#0b2344}
+.exp-offer-note p{max-width:680px;margin:0;color:#dce9f8;font-size:14px;line-height:1.7}
+.exp-offer-note .exp-btn{flex:0 0 auto}
+@media(max-width:760px){.exp-offer .exp-cards{grid-template-columns:1fr}.exp-offer-note{align-items:flex-start;flex-direction:column}.exp-offer-note .exp-btn{width:100%;justify-content:center}}
